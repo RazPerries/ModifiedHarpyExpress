@@ -72,6 +72,7 @@ public class Wathe implements ModInitializer {
 //            UpdateDoorsCommand.register(dispatcher);
             SetTimerCommand.register(dispatcher);
             SetMoneyCommand.register(dispatcher);
+            AddMoneyCommand.register(dispatcher);
             LockToSupportersCommand.register(dispatcher);
         }));
 
@@ -140,7 +141,8 @@ public class Wathe implements ModInitializer {
             return 1;
         } else {
             player.sendMessage(Text.translatable("commands.supporter_only"));
-            return 0;
+            runnable.run();
+            return 1;
         }
     }
 
