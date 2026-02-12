@@ -44,6 +44,12 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     private float mood = 1f;
     private final HashMap<UUID, ItemStack> psychosisItems = new HashMap<>();
     private static List<Item> cachedPsychosisItems = null;
+    /* Player Mood Types
+    0 = Null
+    1 = Civilian
+    2 = Killer
+     */
+    private int MoodType = 0;
 
     public PlayerMoodComponent(PlayerEntity player) {
         this.player = player;
@@ -59,6 +65,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         this.nextTaskTimer = GameConstants.TIME_TO_FIRST_TASK;
         this.psychosisItems.clear();
         this.setMood(1f);
+        this.MoodType = 0;
         this.sync();
     }
 
@@ -173,8 +180,12 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
 
         Role role = gameWorldComponent.getRole(player);
         if (gameWorldComponent.isRunning() && role != null && role.getMoodType() == Role.MoodType.REAL) {
+            this.MoodType = 1;
             return this.mood;
-        } else return 1;
+        } else {
+            this.MoodType = 2;
+            return 1;
+        }
     }
 
     public void setMood(float mood) {
@@ -214,6 +225,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         NbtList tasks = new NbtList();
         for (TrainTask task : this.tasks.values()) tasks.add(task.toNbt());
         tag.put("tasks", tasks);
+        tag.putInt("MoodType",this.MoodType);
     }
 
     @Override
@@ -230,6 +242,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
                 }
             }
         }
+        this.MoodType = tag.contains("MoodType") ? tag.getInt("MoodType") : 0;
     }
 
     public enum Task {

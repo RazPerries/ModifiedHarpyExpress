@@ -44,6 +44,7 @@ public abstract class HarpyExpressTrainMapEffect extends MapEffect {
             serverPlayerEntity.giveItemStack(itemStack);
 
             // give letter
+            /*
             ItemStack letter = new ItemStack(WatheItems.LETTER);
 
             letter.set(DataComponentTypes.ITEM_NAME, Text.translatable(letter.getTranslationKey()));
@@ -73,7 +74,7 @@ public abstract class HarpyExpressTrainMapEffect extends MapEffect {
                         return new LoreComponent(text);
                     }
             );
-            serverPlayerEntity.giveItemStack(letter);
+            serverPlayerEntity.giveItemStack(letter); */
         }
     }
 
