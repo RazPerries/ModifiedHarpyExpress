@@ -60,9 +60,13 @@ public record GunShootPayload(int target) implements CustomPayload {
                 GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
                 Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
                 if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(emergency_revolver)) {
-                    Scheduler.schedule(() -> {
-                        PlayerMoodComponent.KEY.get(player).setMood(0);
-                    }, 4);
+                    if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
+                        GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
+                    } else {
+                        Scheduler.schedule(() -> {
+                            PlayerMoodComponent.KEY.get(player).setMood(0);
+                        }, 4);
+                    }
                 }
             }
 
@@ -76,13 +80,10 @@ public record GunShootPayload(int target) implements CustomPayload {
                 GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
                 Item revolver = WatheItems.REVOLVER;
 
-                boolean backfire = false;
-
                 if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(revolver)) {
                     // backfire: if you kill an innocent you have a chance of shooting yourself instead
                     if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
-                        backfire = true;
-                        GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUN);
+                        GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
                     } else {
                         Scheduler.schedule(() -> {
                             if (!context.player().getInventory().contains((s) -> s.isIn(WatheItemTags.GUNS))) return;
@@ -98,9 +99,7 @@ public record GunShootPayload(int target) implements CustomPayload {
                     }
                 }
 
-                if (!backfire) {
-                    GameFunctions.killPlayer(target, true, player, GameConstants.DeathReasons.GUN);
-                }
+                GameFunctions.killPlayer(target, true, player, GameConstants.DeathReasons.GUN);
             }
 
             player.getWorld().playSound(null, player.getX(), player.getEyeY(), player.getZ(), WatheSounds.ITEM_REVOLVER_SHOOT, SoundCategory.PLAYERS, 5f, 1f + player.getRandom().nextFloat() * .1f - .05f);
