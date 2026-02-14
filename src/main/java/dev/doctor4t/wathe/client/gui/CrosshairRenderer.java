@@ -41,6 +41,8 @@ public class CrosshairRenderer {
             target = true;
         } else if (mainHandStack.isOf(WatheItems.DERRINGER) && !player.getItemCooldownManager().isCoolingDown(mainHandStack.getItem()) && DerringerItem.getGunTarget(player) instanceof EntityHitResult) {
             target = true;
+        } else if (mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER) && !player.getItemCooldownManager().isCoolingDown(mainHandStack.getItem()) && DerringerItem.getGunTarget(player) instanceof EntityHitResult) {
+            target = true;
         } else if (mainHandStack.isOf(WatheItems.KNIFE)) {
             ItemCooldownManager manager = player.getItemCooldownManager();
             if (!manager.isCoolingDown(WatheItems.KNIFE) && KnifeItem.getKnifeTarget(player) instanceof EntityHitResult) {

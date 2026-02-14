@@ -58,6 +58,22 @@ public record GunShootPayload(int target) implements CustomPayload {
 
             if (player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target && target.distanceTo(player) < 65.0) {
                 GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+                Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
+                if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(emergency_revolver)) {
+                    Scheduler.schedule(() -> {
+                        PlayerMoodComponent.KEY.get(player).setMood(0);
+                    }, 4);
+                }
+            }
+
+            if (!player.isCreative() && mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
+                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+                Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
+                player.getInventory().remove((s) -> s.isOf(emergency_revolver), 1, player.getInventory());
+            }
+
+            if (player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target && target.distanceTo(player) < 65.0) {
+                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
                 Item revolver = WatheItems.REVOLVER;
 
                 boolean backfire = false;

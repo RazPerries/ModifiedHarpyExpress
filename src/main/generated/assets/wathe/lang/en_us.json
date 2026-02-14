@@ -304,6 +304,8 @@
   "item.wathe.psycho_mode": "Psycho Mode",
   "item.wathe.psycho_mode.tooltip": "\"Do you like hurting other people?\"\nHides your identity and allows you to go crazy with a bat for 30 seconds\nBat kills on full swing and cannot be unselected for the duration of the ability\nActivated instantly upon purchase, 5 minute cooldown",
   "item.wathe.revolver": "Revolver",
+  "item.wathe.emergency_revolver": "Emergency Revolver",
+  "item.wathe.emergency_revolver.tooltip": "A gun with one bullet\nIdentical to regular revolver\nDon't miss and make it count!",
   "item.wathe.revolver.tooltip": "Point, right-click and shoot\nDrops if you kill an innocent",
   "item.wathe.scorpion": "Scorpion",
   "item.wathe.scorpion.tooltip": "Slip in a bed to poison the next person looking for a rest",
