@@ -8,6 +8,7 @@ import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.WatheConfig;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
+import dev.doctor4t.wathe.cca.PlayerInstinctComponent;
 import dev.doctor4t.wathe.cca.TrainWorldComponent;
 import dev.doctor4t.wathe.client.gui.RoundTextRenderer;
 import dev.doctor4t.wathe.client.gui.StoreRenderer;
@@ -76,6 +77,7 @@ public class WatheClient implements ClientModInitializer {
     public static KeyBinding instinctKeybind;
     public static float prevInstinctLightLevel = -.04f;
     public static float instinctLightLevel = -.04f;
+    private static boolean wasInstinctPressed = false;
 
     public static boolean shouldDisableHudAndDebug() {
         MinecraftClient client = MinecraftClient.getInstance();
@@ -244,6 +246,27 @@ public class WatheClient implements ClientModInitializer {
             }
             instinctLightLevel = MathHelper.clamp(instinctLightLevel, -.04f, .5f);
 
+            ClientPlayerEntity localPlayer = MinecraftClient.getInstance().player;
+            if (localPlayer != null && isKiller() && isPlayerAliveAndInSurvival()) {
+                boolean isCurrentlyPressed = instinctKeybind.isPressed();
+                PlayerInstinctComponent component = PlayerInstinctComponent.KEY.get(localPlayer);
+
+                if (isCurrentlyPressed && !wasInstinctPressed) {
+                    // System.out.println("PRESS");
+                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.PRESS));
+                    wasInstinctPressed = true;
+                } else if (isCurrentlyPressed && wasInstinctPressed) {
+                    // System.out.println("HOLD");
+                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.HOLD));
+                } else if (!isCurrentlyPressed && wasInstinctPressed) {
+                    // System.out.println("RELEASE");
+                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.RELEASE));
+                    wasInstinctPressed = false;
+                }
+            } else {
+                wasInstinctPressed = false;
+            }
+
             // Cache player entries
             for (AbstractClientPlayerEntity player : clientWorld.getPlayers()) {
                 ClientPlayNetworkHandler networkHandler = MinecraftClient.getInstance().getNetworkHandler();
@@ -357,22 +380,84 @@ public class WatheClient implements ClientModInitializer {
         return gameComponent != null && gameComponent.canUseKillerFeatures(MinecraftClient.getInstance().player);
     }
 
+    // public static int getInstinctHighlight(Entity target) {
+    //     if (!isInstinctEnabled()) return -1;
+    //     // if (target instanceof PlayerBodyEntity) return 0x606060;
+    //     if (target instanceof ItemEntity || target instanceof NoteEntity || target instanceof FirecrackerEntity)
+    //         return 0xDB9D00;
+    //     if (target instanceof PlayerEntity player) {
+    //         if (GameFunctions.isPlayerSpectatingOrCreative(player)) return -1;
+    //         if (isKiller() && gameComponent.canUseKillerFeatures(player)) return MathHelper.hsvToRgb(0F, 1.0F, 0.6F);
+    //         if (gameComponent.isInnocent(player)) {
+    //             float mood = PlayerMoodComponent.KEY.get(target).getMood();
+    //             if (mood < GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
+    //                 return 0x171DC6;
+    //             } else if (mood < GameConstants.MID_MOOD_THRESHOLD) {
+    //                 return 0x1FAFAF;
+    //             } else {
+    //                 return 0x4EDD35;
+    //             }
+    //         }
+    //         if (isPlayerSpectatingOrCreative()) return 0xFFFFFF;
+    //     }
+    //     return -1;
+    // }
+
     public static int getInstinctHighlight(Entity target) {
         if (!isInstinctEnabled()) return -1;
-//        if (target instanceof PlayerBodyEntity) return 0x606060;
+        // if (target instanceof PlayerBodyEntity) return 0x606060;
         if (target instanceof ItemEntity || target instanceof NoteEntity || target instanceof FirecrackerEntity)
             return 0xDB9D00;
         if (target instanceof PlayerEntity player) {
             if (GameFunctions.isPlayerSpectatingOrCreative(player)) return -1;
             if (isKiller() && gameComponent.canUseKillerFeatures(player)) return MathHelper.hsvToRgb(0F, 1.0F, 0.6F);
             if (gameComponent.isInnocent(player)) {
+                PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(MinecraftClient.getInstance().player);
+                float instinctCharge = instinctComponent.getInstinctChargePercent();
+
+                PlayerEntity localPlayer = MinecraftClient.getInstance().player;
+                if (localPlayer != null) {
+                    double distance = localPlayer.squaredDistanceTo(target);
+
+                    if (instinctCharge <= 0.0f) {
+                        return -1;
+                    }
+                    else if (instinctCharge < 0.40f) {
+                        if (distance > 20 * 20) {
+                            return -1;
+                        }
+                    }
+                    else if (instinctCharge < 0.75f) {
+                        if (distance > 50 * 50) {
+                            return -1;
+                        }
+                    }
+                }
                 float mood = PlayerMoodComponent.KEY.get(target).getMood();
+                int actualMoodColor;
+
                 if (mood < GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
-                    return 0x171DC6;
+                    actualMoodColor = 0x171DC6;
                 } else if (mood < GameConstants.MID_MOOD_THRESHOLD) {
-                    return 0x1FAFAF;
+                    actualMoodColor = 0x1FAFAF;
                 } else {
+                    actualMoodColor = 0x4EDD35;
+                }
+
+                if (instinctCharge >= 0.75f) {
+                    return actualMoodColor;
+                }
+                else if (instinctCharge >= 0.40f) {
+                    if (actualMoodColor == 0x171DC6) {
+                        return 0x1FAFAF;
+                    }
+                    return actualMoodColor;
+                }
+                else if (instinctCharge > 0.0f) {
                     return 0x4EDD35;
+                }
+                else {
+                    return -1;
                 }
             }
             if (isPlayerSpectatingOrCreative()) return 0xFFFFFF;
@@ -380,8 +465,34 @@ public class WatheClient implements ClientModInitializer {
         return -1;
     }
 
+    // public static boolean isInstinctEnabled() {
+    //     return instinctKeybind.isPressed() && ((isKiller() && isPlayerAliveAndInSurvival()) || isPlayerSpectatingOrCreative());
+    // }
+
     public static boolean isInstinctEnabled() {
-        return instinctKeybind.isPressed() && ((isKiller() && isPlayerAliveAndInSurvival()) || isPlayerSpectatingOrCreative());
+        if (isPlayerSpectatingOrCreative()) {
+            return instinctKeybind.isPressed();
+        }
+
+        if (isKiller() && isPlayerAliveAndInSurvival()) {
+            PlayerInstinctComponent component = PlayerInstinctComponent.KEY.get(MinecraftClient.getInstance().player);
+
+            if (!instinctKeybind.isPressed()) {
+                return false;
+            }
+
+            if (component.isINSTINCT_ACTIVE()) {
+                boolean result = component.getCharge() > 0;
+                // System.out.println("INSTINCT_ACTIVE=true, charge=" + component.getCharge() + ", returning " + result);
+                return result;
+            }
+
+            boolean result = component.hasActivationCharge();
+            // System.out.println("INSTINCT_ACTIVE=false, charge=" + component.getCharge() + ", hasActivation=" + result);
+            return result;
+        }
+
+        return false;
     }
 
     public static int getLockedRenderDistance(boolean ultraPerfMode) {

@@ -72,8 +72,10 @@ public class Wathe implements ModInitializer {
 //            UpdateDoorsCommand.register(dispatcher);
             SetTimerCommand.register(dispatcher);
             SetMoneyCommand.register(dispatcher);
-            AddMoneyCommand.register(dispatcher);
-            SetMoodCommand.register(dispatcher);
+            // AddMoneyCommand.register(dispatcher);
+            // SetMoodCommand.register(dispatcher);
+            GiveInstinctCommand.register(dispatcher);
+            SetInstinctCommand.register(dispatcher);
             LockToSupportersCommand.register(dispatcher);
         }));
 
@@ -97,10 +99,13 @@ public class Wathe implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(GunShootPayload.ID, GunShootPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(StoreBuyPayload.ID, StoreBuyPayload.CODEC);
         PayloadTypeRegistry.playC2S().register(NoteEditPayload.ID, NoteEditPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(InstinctUseC2SPayload.ID, InstinctUseC2SPayload.CODEC);
+
         ServerPlayNetworking.registerGlobalReceiver(KnifeStabPayload.ID, new KnifeStabPayload.Receiver());
         ServerPlayNetworking.registerGlobalReceiver(GunShootPayload.ID, new GunShootPayload.Receiver());
         ServerPlayNetworking.registerGlobalReceiver(StoreBuyPayload.ID, new StoreBuyPayload.Receiver());
         ServerPlayNetworking.registerGlobalReceiver(NoteEditPayload.ID, new NoteEditPayload.Receiver());
+        ServerPlayNetworking.registerGlobalReceiver(InstinctUseC2SPayload.ID, new InstinctUseC2SPayload.Receiver());
 
         Scheduler.init();
     }
@@ -132,6 +137,19 @@ public class Wathe implements ModInitializer {
     }
 
     public static final Identifier COMMAND_ACCESS = id("commandaccess");
+
+    // public static int executeSupporterCommand(ServerCommandSource source, Runnable runnable) {
+    //     ServerPlayerEntity player = source.getPlayer();
+    //     if (player == null || !player.getClass().equals(ServerPlayerEntity.class)) return 0;
+    //
+    //     if (isSupporter(player) || FabricLoader.getInstance().isDevelopmentEnvironment()) {
+    //         runnable.run();
+    //         return 1;
+    //     } else {
+    //         player.sendMessage(Text.translatable("commands.supporter_only"));
+    //         return 0;
+    //     }
+    // }
 
     public static int executeSupporterCommand(ServerCommandSource source, Runnable runnable) {
         runnable.run();

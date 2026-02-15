@@ -140,7 +140,12 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
             task.tick(this.player);
             if (task.isFulfilled(this.player)) {
                 removals.add(task.getType());
+
                 this.setMood(this.mood + GameConstants.MOOD_GAIN);
+
+                PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(this.player);
+                instinctComponent.setInstinctCharge(instinctComponent.getCharge() + 15.0f);
+
                 if (this.player instanceof ServerPlayerEntity tempPlayer)
                     ServerPlayNetworking.send(tempPlayer, new TaskCompletePayload());
                 shouldSync = true;

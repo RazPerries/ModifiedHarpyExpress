@@ -45,6 +45,7 @@ public class InGameHudMixin {
             if (player == null) return;
             TextRenderer renderer = MinecraftClient.getInstance().textRenderer;
             MoodRenderer.renderHud(player, renderer, context, tickCounter);
+            InstinctBarRenderer.renderHud(player, renderer, context, tickCounter);
             RoleNameRenderer.renderHud(renderer, player, context, tickCounter);
             RoundTextRenderer.renderHud(renderer, player, context);
             if (MinecraftClient.getInstance().currentScreen == null)
