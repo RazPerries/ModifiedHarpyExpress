@@ -58,27 +58,16 @@ public record GunShootPayload(int target) implements CustomPayload {
 
             if (player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target && target.distanceTo(player) < 65.0) {
                 GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+                Item revolver = WatheItems.REVOLVER;
                 Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
+
                 if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(emergency_revolver)) {
                     if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
                         GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
                     } else {
-                        Scheduler.schedule(() -> {
-                            PlayerMoodComponent.KEY.get(player).setMood(0);
-                        }, 4);
+                        PlayerMoodComponent.KEY.get(player).setMood(0);
                     }
                 }
-            }
-
-            if (!player.isCreative() && mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
-                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
-                Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
-                player.getInventory().remove((s) -> s.isOf(emergency_revolver), 1, player.getInventory());
-            }
-
-            if (player.getServerWorld().getEntityById(payload.target()) instanceof PlayerEntity target && target.distanceTo(player) < 65.0) {
-                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
-                Item revolver = WatheItems.REVOLVER;
 
                 if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(revolver)) {
                     // backfire: if you kill an innocent you have a chance of shooting yourself instead
@@ -100,6 +89,12 @@ public record GunShootPayload(int target) implements CustomPayload {
                 }
 
                 GameFunctions.killPlayer(target, true, player, GameConstants.DeathReasons.GUN);
+            }
+
+            if (!player.isCreative() && mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
+                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
+                Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
+                player.getInventory().remove((s) -> s.isOf(emergency_revolver), 1, player.getInventory());
             }
 
             player.getWorld().playSound(null, player.getX(), player.getEyeY(), player.getZ(), WatheSounds.ITEM_REVOLVER_SHOOT, SoundCategory.PLAYERS, 5f, 1f + player.getRandom().nextFloat() * .1f - .05f);
