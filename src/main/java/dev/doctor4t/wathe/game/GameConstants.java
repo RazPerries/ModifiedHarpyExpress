@@ -34,14 +34,14 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.DERRINGER, getInTicks(0, 1));
         ITEM_COOLDOWNS.put(WatheItems.EMERGENCY_REVOLVER, getInTicks(0, 3));
         ITEM_COOLDOWNS.put(WatheItems.GRENADE, getInTicks(5, 0));
-        ITEM_COOLDOWNS.put(WatheItems.LOCKPICK, getInTicks(3, 0));
+        ITEM_COOLDOWNS.put(WatheItems.LOCKPICK, getInTicks(0, 0));
         ITEM_COOLDOWNS.put(WatheItems.CROWBAR, getInTicks(0, 10));
         ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(5, 0));
         ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(5, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(3, 0));
     }
 
-    int JAMMED_DOOR_TIME = getInTicks(1, 0);
+    int JAMMED_DOOR_TIME = getInTicks(0, 40);
 
     // Corpses
     int TIME_TO_DECOMPOSITION = getInTicks(1, 0);

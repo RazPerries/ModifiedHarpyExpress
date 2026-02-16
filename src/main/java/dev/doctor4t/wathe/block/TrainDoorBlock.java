@@ -8,7 +8,9 @@ import dev.doctor4t.wathe.index.WatheSounds;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.block.enums.DoubleBlockHalf;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
@@ -18,6 +20,7 @@ import net.minecraft.world.World;
 
 import java.util.function.Supplier;
 
+// THIS ENTIRE FILE IS UNUSED BECAUSE ALL STEEL DOORS HAVE BEEN MOVED TO SmallDoorBlock.java
 public class TrainDoorBlock extends SmallDoorBlock {
     public TrainDoorBlock(Supplier<BlockEntityType<SmallDoorBlockEntity>> typeSupplier, Settings settings) {
         super(typeSupplier, settings);
@@ -40,7 +43,9 @@ public class TrainDoorBlock extends SmallDoorBlock {
                     return open(state, world, entity, lowerPos);
                 } else {
                     if (hasLockpick) {
+                        ItemStack itemStack = player.getMainHandStack();
                         world.playSound(null, lowerPos.getX() + .5f, lowerPos.getY() + 1, lowerPos.getZ() + .5f, WatheSounds.ITEM_LOCKPICK_DOOR, SoundCategory.BLOCKS, 1f, 1f);
+                        itemStack.damage(1, player, EquipmentSlot.MAINHAND);
                         return open(state, world, entity, lowerPos);
                     } else {
                         if (!world.isClient) {

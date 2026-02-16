@@ -3,15 +3,19 @@ package dev.doctor4t.wathe.item;
 import dev.doctor4t.wathe.block.SmallDoorBlock;
 import dev.doctor4t.wathe.block_entity.SmallDoorBlockEntity;
 import dev.doctor4t.wathe.game.GameConstants;
+import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.WatheSounds;
 import dev.doctor4t.wathe.util.AdventureUsable;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.enums.DoubleBlockHalf;
+import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -23,9 +27,11 @@ public class LockpickItem extends Item implements AdventureUsable {
     @Override
     public ActionResult useOnBlock(ItemUsageContext context) {
         PlayerEntity player = context.getPlayer();
+        Hand hand = context.getHand();
         World world = context.getWorld();
         BlockPos pos = context.getBlockPos();
         BlockState state = world.getBlockState(pos);
+        ItemStack itemStack = player.getStackInHand(hand);
 
         if (state.getBlock() instanceof SmallDoorBlock) {
             BlockPos lowerPos = state.get(SmallDoorBlock.HALF) == DoubleBlockHalf.LOWER ? pos : pos.down();
@@ -36,6 +42,7 @@ public class LockpickItem extends Item implements AdventureUsable {
                     if (neighborDoorEntity != null) {
                         neighborDoorEntity.jam();
                     }
+                    itemStack.damage(10, player, EquipmentSlot.MAINHAND);
 
                     if (!player.isCreative()) {
                         player.getItemCooldownManager().set(this, GameConstants.ITEM_COOLDOWNS.get(this));
