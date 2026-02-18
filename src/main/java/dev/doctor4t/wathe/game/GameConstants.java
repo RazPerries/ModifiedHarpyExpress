@@ -33,11 +33,11 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.REVOLVER, getInTicks(0, 10));
         ITEM_COOLDOWNS.put(WatheItems.DERRINGER, getInTicks(0, 1));
         ITEM_COOLDOWNS.put(WatheItems.EMERGENCY_REVOLVER, getInTicks(0, 3));
-        ITEM_COOLDOWNS.put(WatheItems.GRENADE, getInTicks(5, 0));
+        ITEM_COOLDOWNS.put(WatheItems.GRENADE, getInTicks(0, 0));
         ITEM_COOLDOWNS.put(WatheItems.LOCKPICK, getInTicks(0, 0));
         ITEM_COOLDOWNS.put(WatheItems.CROWBAR, getInTicks(0, 10));
-        ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(5, 0));
-        ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(5, 0));
+        ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(2, 0));
+        ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(3, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(3, 0));
     }
 
@@ -68,7 +68,7 @@ public interface GameConstants {
      */
     // Shop Variables
     List<ShopEntry> SHOP_ENTRIES = Util.make(new ArrayList<>(), entries -> {
-        entries.add(new ShopEntry(WatheItems.KNIFE.getDefaultStack(), 100, ShopEntry.Type.WEAPON));
+        entries.add(new ShopEntry(WatheItems.KNIFE.getDefaultStack(), 50, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.EMERGENCY_REVOLVER.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.GRENADE.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.PSYCHO_MODE.getDefaultStack(), 300, ShopEntry.Type.WEAPON) {
@@ -80,7 +80,7 @@ public interface GameConstants {
         entries.add(new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 75, ShopEntry.Type.POISON));
         entries.add(new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 50, ShopEntry.Type.POISON));
         entries.add(new ShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
-        entries.add(new ShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 50, ShopEntry.Type.TOOL));
+        entries.add(new ShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 75, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.CROWBAR.getDefaultStack(), 25, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.BODY_BAG.getDefaultStack(), 125, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.BLACKOUT.getDefaultStack(), 200, ShopEntry.Type.TOOL) {

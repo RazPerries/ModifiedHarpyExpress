@@ -417,16 +417,16 @@ public class WatheClient implements ClientModInitializer {
                     actualMoodColor = 0x4EDD35;
                 }
 
-                if (instinctCharge >= 0.75f) {
+                if (instinctCharge >= instinctComponent.High_Threshold) {
                     return actualMoodColor;
                 }
-                else if (instinctCharge >= 0.40f) {
+                else if (instinctCharge >= instinctComponent.Mid_Threshold) {
                     if (actualMoodColor == 0x171DC6) {
                         return 0x1FAFAF;
                     }
                     return actualMoodColor;
                 }
-                else if (instinctCharge > 0.0f) {
+                else if (instinctCharge > instinctComponent.No_Threshold) {
                     return 0x4EDD35;
                 }
                 else {

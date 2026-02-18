@@ -61,30 +61,31 @@ public record GunShootPayload(int target) implements CustomPayload {
                 Item revolver = WatheItems.REVOLVER;
                 Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
 
-                if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(emergency_revolver)) {
-                    if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
-                        GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
-                    } else {
-                        PlayerMoodComponent.KEY.get(player).setMood(0);
-                    }
-                }
-
-                if (game.isInnocent(target) && !player.isCreative() && mainHandStack.isOf(revolver)) {
-                    // backfire: if you kill an innocent you have a chance of shooting yourself instead
-                    if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
-                        GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
-                    } else {
-                        Scheduler.schedule(() -> {
-                            if (!context.player().getInventory().contains((s) -> s.isIn(WatheItemTags.GUNS))) return;
-                            player.getInventory().remove((s) -> s.isOf(revolver), 1, player.getInventory());
-                            ItemEntity item = player.dropItem(revolver.getDefaultStack(), false, false);
-                            if (item != null) {
-                                item.setPickupDelay(10);
-                                item.setThrower(player);
-                            }
-                            ServerPlayNetworking.send(player, new GunDropPayload());
+                if (game.isInnocent(target) && !player.isCreative()) {
+                    if (mainHandStack.isOf(revolver)) {
+                        // backfire: if you kill an innocent you have a chance of shooting yourself instead
+                        if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
+                            GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
+                        } else {
+                            Scheduler.schedule(() -> {
+                                if (!context.player().getInventory().contains((s) -> s.isIn(WatheItemTags.GUNS)))
+                                    return;
+                                player.getInventory().remove((s) -> s.isOf(revolver), 1, player.getInventory());
+                                ItemEntity item = player.dropItem(revolver.getDefaultStack(), false, false);
+                                if (item != null) {
+                                    item.setPickupDelay(10);
+                                    item.setThrower(player);
+                                }
+                                ServerPlayNetworking.send(player, new GunDropPayload());
+                                PlayerMoodComponent.KEY.get(player).setMood(0);
+                            }, 4);
+                        }
+                    } else if (mainHandStack.isOf(emergency_revolver)) {
+                        if (game.isInnocent(player) && player.getRandom().nextFloat() <= game.getBackfireChance()) {
+                            GameFunctions.killPlayer(player, true, player, GameConstants.DeathReasons.GUILT);
+                        } else {
                             PlayerMoodComponent.KEY.get(player).setMood(0);
-                        }, 4);
+                        }
                     }
                 }
 
