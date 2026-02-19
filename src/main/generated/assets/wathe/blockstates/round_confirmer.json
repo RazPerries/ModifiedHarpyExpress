@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "activated=false": {
+      "model": "wathe:block/round_confirmer"
+    },
+      "activated=true": {
+        "model": "wathe:block/round_confirmer_active"
+      }
+    }
+  }

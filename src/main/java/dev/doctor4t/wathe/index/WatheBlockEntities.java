@@ -25,6 +25,8 @@ public interface WatheBlockEntities {
     BlockEntityType<TrimmedBedBlockEntity> TRIMMED_BED = registrar.create("trimmed_bed", BlockEntityType.Builder.create(TrimmedBedBlockEntity::create, WatheBlocks.RED_TRIMMED_BED, WatheBlocks.WHITE_TRIMMED_BED));
     BlockEntityType<HornBlockEntity> HORN = registrar.create("horn", BlockEntityType.Builder.create(HornBlockEntity::new, WatheBlocks.HORN));
     BlockEntityType<ChimneyBlockEntity> CHIMNEY = registrar.create("chimney", BlockEntityType.Builder.create(ChimneyBlockEntity::new, WatheBlocks.CHIMNEY));
+    BlockEntityType<RoundConfirmerBlockEntity> ROUND_CONFIRMER = registrar.create("round_confirmer", BlockEntityType.Builder.create(RoundConfirmerBlockEntity::new, WatheBlocks.ROUND_CONFIRMER));
+
 
     static void initialize() {
         registrar.registerEntries();

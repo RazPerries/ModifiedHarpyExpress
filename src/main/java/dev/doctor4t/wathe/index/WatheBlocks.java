@@ -289,6 +289,7 @@ public interface WatheBlocks {
     // Op
     Block BARRIER_PANEL = registrar.createWithItem("barrier_panel", new BarrierPanelBlock(AbstractBlock.Settings.copy(ANTHRACITE_STEEL_PANEL).strength(-1.0F, 3600000.8F).nonOpaque().sounds(BlockSoundGroup.STONE)), new Item.Settings().rarity(Rarity.EPIC), ItemGroups.OPERATOR);
     Block LIGHT_BARRIER = registrar.createWithItem("light_barrier", new LightBarrierBlock(((BlockSettingsAdditions) AbstractBlock.Settings.copy(Blocks.BARRIER)).wathe$setCollidable(false)), new Item.Settings().rarity(Rarity.EPIC), ItemGroups.OPERATOR);
+    Block ROUND_CONFIRMER = registrar.createWithItem("round_confirmer", new RoundConfirmerBlock((AbstractBlock.Settings.copy(Blocks.BEDROCK))), new Item.Settings().rarity(Rarity.EPIC), ItemGroups.OPERATOR);
 
     private static Block createBranch(String name, Block wood, BlockRegistrar registrar) {
         return registrar.createWithItem(name, new BranchBlock(AbstractBlock.Settings.copy(wood).mapColor(wood.getDefaultMapColor())), WatheItems.DECORATION_GROUP);

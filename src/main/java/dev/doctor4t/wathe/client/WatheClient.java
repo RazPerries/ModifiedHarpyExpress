@@ -145,7 +145,8 @@ public class WatheClient implements ClientModInitializer {
                 WatheBlocks.FOOD_PLATTER,
                 WatheBlocks.DRINK_TRAY,
                 WatheBlocks.LIGHT_BARRIER,
-                WatheBlocks.HORN
+                WatheBlocks.HORN,
+                WatheBlocks.ROUND_CONFIRMER
         );
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(),
                 WatheBlocks.RHOMBUS_GLASS,
