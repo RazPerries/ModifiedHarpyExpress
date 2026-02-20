@@ -98,7 +98,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
             return;
         }
 
-        if (!GameFunctions.isPlayerAliveAndSurvival(self) || this.getMainHandStack().isOf(WatheItems.KNIFE)
+        if (!GameFunctions.isPlayerAliveAndSurvival(self) || this.getMainHandStack().isOf(WatheItems.KNIFE) || this.getMainHandStack().isOf(WatheItems.CEREMONIAL_DAGGER)
                 || (target instanceof PlayerEntity playerTarget && AllowPlayerPunching.EVENT.invoker().allowPunching(self, playerTarget))) {
             original.call(target);
         }

@@ -291,6 +291,8 @@
   "item.wathe.key": "Key",
   "item.wathe.knife": "Knife",
   "item.wathe.knife.tooltip": "Right-click, hold for a second and get close to your victim\nAfter a kill, cannot be used for 1 minute\nAttack to knock back / push a player (no cooldown)",
+  "item.wathe.ceremonial_dagger": "Ceremonial Dagger",
+  "item.wathe.ceremonial_dagger.tooltip": "Works identically to the standard knife.\nThis dagger has a 30 second cooldown after kill",
   "item.wathe.letter": "Letter",
   "item.wathe.lockpick": "Lockpick",
   "item.wathe.lockpick.tooltip": "Use on any locked door to open it\nLockpicks have limited uses!\nSneak-use on any door to jam it for 40 seconds (Jamming breaks the lockpick!)",

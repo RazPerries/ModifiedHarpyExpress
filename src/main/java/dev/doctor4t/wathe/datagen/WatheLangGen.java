@@ -97,6 +97,7 @@ public class WatheLangGen extends FabricLanguageProvider {
 
         builder.add("tip.cooldown", "On cooldown: %s");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.KNIFE) + ".tooltip", "Right-click, hold for a second and get close to your victim\nAfter a kill, cannot be used for 1 minute\nAttack to knock back / push a player (no cooldown)");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.CEREMONIAL_DAGGER) + ".tooltip", "Works identically to the standard knife.\nThis dagger has a 30 second cooldown after kill");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.REVOLVER) + ".tooltip", "Point, right-click and shoot\nDrops if you kill an innocent");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.DERRINGER) + ".tooltip", "Point, right-click and shoot\nCan only be shot once, so make it count!\nShot is replenished after a kill");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.GRENADE) + ".tooltip", "Right-click to throw, explodes on impact\nGood to clear groups of people, but be wary of the blast radius!\nSingle use, 5 minute cooldown");

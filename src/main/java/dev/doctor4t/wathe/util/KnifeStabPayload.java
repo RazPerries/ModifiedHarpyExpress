@@ -37,6 +37,7 @@ public record KnifeStabPayload(int target) implements CustomPayload {
             player.swingHand(Hand.MAIN_HAND);
             if (!player.isCreative() && GameWorldComponent.KEY.get(context.player().getWorld()).getGameMode() != WatheGameModes.LOOSE_ENDS) {
                 player.getItemCooldownManager().set(WatheItems.KNIFE, GameConstants.ITEM_COOLDOWNS.get(WatheItems.KNIFE));
+                player.getItemCooldownManager().set(WatheItems.CEREMONIAL_DAGGER, GameConstants.ITEM_COOLDOWNS.get(WatheItems.CEREMONIAL_DAGGER));
             }
         }
     }

@@ -39,6 +39,7 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(3, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(3, 0));
+        ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
     }
 
     int JAMMED_DOOR_TIME = getInTicks(0, 40);
@@ -69,6 +70,7 @@ public interface GameConstants {
     // Shop Variables
     List<ShopEntry> SHOP_ENTRIES = Util.make(new ArrayList<>(), entries -> {
         entries.add(new ShopEntry(WatheItems.KNIFE.getDefaultStack(), 50, ShopEntry.Type.WEAPON));
+        entries.add(new ShopEntry(WatheItems.CEREMONIAL_DAGGER.getDefaultStack(), 175, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.EMERGENCY_REVOLVER.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.GRENADE.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.PSYCHO_MODE.getDefaultStack(), 300, ShopEntry.Type.WEAPON) {
