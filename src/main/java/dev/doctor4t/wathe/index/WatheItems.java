@@ -44,6 +44,7 @@ public @SuppressWarnings("unchecked") interface WatheItems {
     Item COSMOPOLITAN = registrar.create("cosmopolitan", new CocktailItem(new Item.Settings().maxCount(1).food(FoodComponents.HONEY_BOTTLE)), EQUIPMENT_GROUP);
     Item CHAMPAGNE = registrar.create("champagne", new CocktailItem(new Item.Settings().maxCount(1).food(FoodComponents.HONEY_BOTTLE)), EQUIPMENT_GROUP);
     Item NOTE = registrar.create("note", new NoteItem(new Item.Settings().maxCount(4)), EQUIPMENT_GROUP);
+    Item TRASH_ITEM = registrar.create("trash_item", new Item(new Item.Settings().maxCount(1)));
 
     static void initialize() {
         registrar.registerEntries();

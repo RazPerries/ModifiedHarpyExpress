@@ -4,9 +4,7 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.index.WatheItems;
-import dev.doctor4t.wathe.item.DerringerItem;
-import dev.doctor4t.wathe.item.KnifeItem;
-import dev.doctor4t.wathe.item.RevolverItem;
+import dev.doctor4t.wathe.item.*;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -41,7 +39,7 @@ public class CrosshairRenderer {
             target = true;
         } else if (mainHandStack.isOf(WatheItems.DERRINGER) && !player.getItemCooldownManager().isCoolingDown(mainHandStack.getItem()) && DerringerItem.getGunTarget(player) instanceof EntityHitResult) {
             target = true;
-        } else if (mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER) && !player.getItemCooldownManager().isCoolingDown(mainHandStack.getItem()) && DerringerItem.getGunTarget(player) instanceof EntityHitResult) {
+        } else if (mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER) && !player.getItemCooldownManager().isCoolingDown(mainHandStack.getItem()) && EmergencyRevolverItem.getGunTarget(player) instanceof EntityHitResult) {
             target = true;
         } else if (mainHandStack.isOf(WatheItems.KNIFE)) {
             ItemCooldownManager manager = player.getItemCooldownManager();
@@ -50,6 +48,16 @@ public class CrosshairRenderer {
                 context.drawGuiTexture(KNIFE_ATTACK, -5, 5, 10, 7);
             } else {
                 float f = 1 - manager.getCooldownProgress(WatheItems.KNIFE, tickCounter.getTickDelta(true));
+                context.drawGuiTexture(KNIFE_BACKGROUND, -5, 5, 10, 7);
+                context.drawGuiTexture(KNIFE_PROGRESS, 10, 7, 0, 0, -5, 5, (int) (f * 10.0f), 7);
+            }
+        } else if (mainHandStack.isOf(WatheItems.CEREMONIAL_DAGGER)) {
+            ItemCooldownManager manager = player.getItemCooldownManager();
+            if (!manager.isCoolingDown(WatheItems.CEREMONIAL_DAGGER) && CeremonialDaggerItem.getKnifeTarget(player) instanceof EntityHitResult) {
+                target = true;
+                context.drawGuiTexture(KNIFE_ATTACK, -5, 5, 10, 7);
+            } else {
+                float f = 1 - manager.getCooldownProgress(WatheItems.CEREMONIAL_DAGGER, tickCounter.getTickDelta(true));
                 context.drawGuiTexture(KNIFE_BACKGROUND, -5, 5, 10, 7);
                 context.drawGuiTexture(KNIFE_PROGRESS, 10, 7, 0, 0, -5, 5, (int) (f * 10.0f), 7);
             }

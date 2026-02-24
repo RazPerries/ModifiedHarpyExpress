@@ -7,6 +7,7 @@ import dev.doctor4t.wathe.index.WatheSounds;
 import dev.doctor4t.wathe.util.ShopEntry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket;
 import net.minecraft.registry.Registries;
@@ -15,12 +16,15 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
 import org.ladysnake.cca.api.v3.component.tick.ClientTickingComponent;
 import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
+
+import java.util.Objects;
 
 public class PlayerShopComponent implements AutoSyncedComponent, ServerTickingComponent, ClientTickingComponent {
     public static final ComponentKey<PlayerShopComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("shop"), PlayerShopComponent.class);
@@ -91,6 +95,18 @@ public class PlayerShopComponent implements AutoSyncedComponent, ServerTickingCo
     public static boolean usePsychoMode(@NotNull PlayerEntity player) {
         player.getItemCooldownManager().set(WatheItems.PSYCHO_MODE, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.PSYCHO_MODE, 0));
         return PlayerPsychoComponent.KEY.get(player).startPsycho();
+    }
+
+    public static boolean useTrash(@NotNull PlayerEntity player) {
+        ItemStack mainHandStack = player.getMainHandStack();
+        String itemName = player.getMainHandStack().getName().getString();
+        if (mainHandStack.isEmpty() || mainHandStack.isOf(WatheItems.REVOLVER) || mainHandStack.isOf(WatheItems.BAT) ||
+                mainHandStack.isOf(WatheItems.KEY) || (Objects.equals(itemName, "Master Key"))) {
+            return false;
+        } else {
+            player.getStackInHand(Hand.MAIN_HAND).setCount(0);
+            return true;
+        }
     }
 
     @Override

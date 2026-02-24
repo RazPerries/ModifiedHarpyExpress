@@ -92,6 +92,12 @@ public interface GameConstants {
             }
         });
         entries.add(new ShopEntry(new ItemStack(WatheItems.NOTE, 4), 10, ShopEntry.Type.TOOL));
+        entries.addLast(new ShopEntry(WatheItems.TRASH_ITEM.getDefaultStack(), 0, ShopEntry.Type.TOOL) {
+            @Override
+            public boolean onBuy(@NotNull PlayerEntity player) {
+                return PlayerShopComponent.useTrash(player);
+            }
+        });
     });
     int MONEY_START = 100;
     Function<Long, Integer> PASSIVE_MONEY_TICKER = time -> {
