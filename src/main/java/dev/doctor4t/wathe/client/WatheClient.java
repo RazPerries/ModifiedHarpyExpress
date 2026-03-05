@@ -6,10 +6,7 @@ import dev.doctor4t.ratatouille.client.util.ambience.AmbienceUtil;
 import dev.doctor4t.ratatouille.client.util.ambience.BackgroundAmbience;
 import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.WatheConfig;
-import dev.doctor4t.wathe.cca.GameWorldComponent;
-import dev.doctor4t.wathe.cca.PlayerInstinctComponent;
-import dev.doctor4t.wathe.cca.PlayerMoodComponent;
-import dev.doctor4t.wathe.cca.TrainWorldComponent;
+import dev.doctor4t.wathe.cca.*;
 import dev.doctor4t.wathe.client.gui.RoundTextRenderer;
 import dev.doctor4t.wathe.client.gui.StoreRenderer;
 import dev.doctor4t.wathe.client.gui.TimeRenderer;
@@ -410,7 +407,10 @@ public class WatheClient implements ClientModInitializer {
                 }
                 int actualMoodColor;
                 float mood = PlayerMoodComponent.KEY.get(target).getMood();
-                if (mood < GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
+                PlayerPoisonComponent poisonData = PlayerPoisonComponent.KEY.get(target);
+                if (poisonData.poisonTicks > -1) {
+                    actualMoodColor = 0x8700CF;
+                } else if (mood < GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
                     actualMoodColor = 0x171DC6;
                 } else if (mood < GameConstants.MID_MOOD_THRESHOLD) {
                     actualMoodColor = 0x1FAFAF;
