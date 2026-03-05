@@ -35,11 +35,31 @@ public class LimitedInventoryScreen extends LimitedHandledScreen<PlayerScreenHan
         super.init();
         if (!GameWorldComponent.KEY.get(this.player.getWorld()).canUseKillerFeatures(player)) return;
         List<ShopEntry> entries = GameConstants.SHOP_ENTRIES;
-        int apart = 38;
-        int x = this.width / 2 - entries.size() * apart / 2 + 9;
-        int y = this.y - 46;
-        for (int i = 0; i < entries.size(); i++)
-            this.addDrawableChild(new StoreItemWidget(this, x + apart * i, y, entries.get(i), i));
+        int apart = 36;
+        int y = this.y - 42;
+        java.util.List<Integer> row1 = new java.util.ArrayList<>();
+        java.util.List<Integer> row2 = new java.util.ArrayList<>();
+
+        for (int i = 0; i < entries.size(); i++) {
+            ShopEntry.Type type = entries.get(i).type();
+            if (type == ShopEntry.Type.WEAPON || type == ShopEntry.Type.POISON) {row1.add(i);} else if (type == ShopEntry.Type.TOOL) {row2.add(i);}
+        }
+
+        if (!row1.isEmpty()) {
+            int row1X = this.width / 2 - (row1.size() * apart) / 2 + 9;
+            for (int i = 0; i < row1.size(); i++) {
+                int originalIndex = row1.get(i);
+                this.addDrawableChild(new StoreItemWidget(this, row1X + (i * apart), y, entries.get(originalIndex), originalIndex));
+            }
+        }
+
+        if (!row2.isEmpty()) {
+            int row2X = this.width / 2 - (row2.size() * apart) / 2 + 9;
+            for (int i = 0; i < row2.size(); i++) {
+                int originalIndex = row2.get(i);
+                this.addDrawableChild(new StoreItemWidget(this, row2X + (i * apart), y - 50, entries.get(originalIndex), originalIndex));
+            }
+        }
     }
 
     @Override
@@ -103,3 +123,39 @@ public class LimitedInventoryScreen extends LimitedHandledScreen<PlayerScreenHan
         }
     }
 }
+
+/*
+@Override
+    protected void init() {
+        super.init();
+        if (!GameWorldComponent.KEY.get(this.player.getWorld()).canUseKillerFeatures(player)) return;
+
+        List<ShopEntry> entries = GameConstants.SHOP_ENTRIES;
+        int apart = 38;
+        int startY = this.y - 85;
+
+        java.util.List<Integer> row1 = new java.util.ArrayList<>();
+        java.util.List<Integer> row2 = new java.util.ArrayList<>();
+
+        for (int i = 0; i < entries.size(); i++) {
+            ShopEntry.Type type = entries.get(i).type();
+            if (type == ShopEntry.Type.WEAPON || type == ShopEntry.Type.POISON) {row2.add(i);} else {row1.add(i);}
+        }
+
+        if (!row1.isEmpty()) {
+            int row1StartX = this.width / 2 - (row1.size() * apart) / 2 + 9;
+            for (int i = 0; i < row1.size(); i++) {
+                int originalIndex = row1.get(i);
+                this.addDrawableChild(new StoreItemWidget(this, row1StartX + (i * apart), startY, entries.get(originalIndex), originalIndex));
+            }
+        }
+
+        if (!row2.isEmpty()) {
+            int row2StartX = this.width / 2 - (row2.size() * apart) / 2 + 9;
+            for (int i = 0; i < row2.size(); i++) {
+                int originalIndex = row2.get(i);
+                this.addDrawableChild(new StoreItemWidget(this, row2StartX + (i * apart), startY + 52, entries.get(originalIndex), originalIndex));
+            }
+        }
+    }
+ */
