@@ -111,6 +111,7 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add(TextUtils.getItemTranslationKey(WatheItems.BLACKOUT) + ".tooltip", "Turn off all lights aboard for 15 to 20 seconds\nUse your instinct [left-alt] to see your targets in the dark\nActivated instantly on purchase, 5 minute cooldown");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.NOTE) + ".tooltip", "Write a message and pin it for others to see\nSneak-use to write a message, then use on a wall or floor to place\nInvisible in hand");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.TRASH_ITEM) + ".tooltip", "Hold out an item and buy this to delete it from your inventory\nWARNING: There are no fail-safes if you delete the wrong item\nBe absolutely sure to hold out the right item before buying!\nBlacklisted Deletions: Key, Bat, Revolver, Master Key");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.VAULT_KEY) + ".tooltip", "Used to open a vault door, one time use!\nOnce used, the vault door will remain open for the rest of the match");
 
         builder.add("game.win.killers", "The killers reached their kill count, they win!");
         builder.add("game.win.passengers", "All killers were eliminated: the passengers win!");

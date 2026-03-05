@@ -184,6 +184,10 @@ public class WatheClient implements ClientModInitializer {
                 ctx -> new SmallDoorBlockEntityRenderer(Wathe.id("textures/entity/muntz_steel_door.png"), ctx)
         );
         BlockEntityRendererFactories.register(
+                WatheBlockEntities.VAULT_DOOR,
+                ctx -> new SmallDoorBlockEntityRenderer(Wathe.id("textures/entity/vault_door.png"), ctx)
+        );
+        BlockEntityRendererFactories.register(
                 WatheBlockEntities.NAVY_STEEL_DOOR,
                 ctx -> new SmallDoorBlockEntityRenderer(Wathe.id("textures/entity/navy_steel_door.png"), ctx)
         );

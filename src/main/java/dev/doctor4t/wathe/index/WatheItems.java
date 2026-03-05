@@ -21,6 +21,7 @@ public @SuppressWarnings("unchecked") interface WatheItems {
     RegistryKey<ItemGroup> EQUIPMENT_GROUP = RegistryKey.of(RegistryKeys.ITEM_GROUP, Wathe.id("equipment"));
 
     Item KEY = registrar.create("key", new KeyItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
+    Item VAULT_KEY = registrar.create("vault_key", new VaultKeyItem(new Item.Settings().maxCount(1).maxDamage(1)), EQUIPMENT_GROUP);
     Item LOCKPICK = registrar.create("lockpick", new LockpickItem(new Item.Settings().maxCount(1).maxDamage(10)), EQUIPMENT_GROUP);
     Item KNIFE = registrar.create(KnifeItem.ITEM_ID.getPath(), new KnifeItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
     Item CEREMONIAL_DAGGER = registrar.create("ceremonial_dagger", new CeremonialDaggerItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);

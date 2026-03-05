@@ -114,6 +114,7 @@ public interface WatheBlocks {
     Block SMOOTH_MAROON_STEEL_SLAB = registrar.createWithItem("smooth_maroon_steel_slab", new SlabBlock(AbstractBlock.Settings.copy(STAINLESS_STEEL)), WatheItems.BUILDING_GROUP);
     Block SMOOTH_MAROON_STEEL_PANEL = registrar.createWithItem("smooth_maroon_steel_panel", new PanelBlock(AbstractBlock.Settings.copy(STAINLESS_STEEL)), WatheItems.BUILDING_GROUP);
     Block SMOOTH_MAROON_STEEL_WALL = registrar.createWithItem("smooth_maroon_steel_wall", new WallBlock(AbstractBlock.Settings.copy(STAINLESS_STEEL).solid()), WatheItems.BUILDING_GROUP);
+    Block VAULT_DOOR = registrar.createWithItem("vault_door", new VaultDoorBlock(() -> WatheBlockEntities.VAULT_DOOR, AbstractBlock.Settings.copy(SMALL_GLASS_DOOR).sounds(BlockSoundGroup.COPPER)), WatheItems.DECORATION_GROUP);
     Block MAROON_STEEL_DOOR = registrar.createWithItem("maroon_steel_door", new SmallDoorBlock(() -> WatheBlockEntities.MAROON_STEEL_DOOR, AbstractBlock.Settings.copy(SMALL_GLASS_DOOR).sounds(BlockSoundGroup.COPPER)), WatheItems.DECORATION_GROUP);
     Block MUNTZ_STEEL = registrar.createWithItem("muntz_steel", new Block(AbstractBlock.Settings.copy(DARK_STEEL)), WatheItems.BUILDING_GROUP);
     Block MUNTZ_STEEL_PANEL = registrar.createWithItem("muntz_steel_panel", new PanelBlock(AbstractBlock.Settings.copy(STAINLESS_STEEL)), WatheItems.BUILDING_GROUP);

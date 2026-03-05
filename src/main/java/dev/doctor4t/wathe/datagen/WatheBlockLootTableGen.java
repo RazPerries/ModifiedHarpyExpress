@@ -153,6 +153,7 @@ public class WatheBlockLootTableGen extends FabricBlockLootTableProvider {
         this.addNothingDrop(WatheBlocks.MAROON_STEEL_DOOR);
         this.addNothingDrop(WatheBlocks.MUNTZ_STEEL_DOOR);
         this.addNothingDrop(WatheBlocks.NAVY_STEEL_DOOR);
+        this.addNothingDrop(WatheBlocks.VAULT_DOOR);
         this.addNothingDrop(WatheBlocks.WHEEL);
         this.addNothingDrop(WatheBlocks.RUSTED_WHEEL);
     }

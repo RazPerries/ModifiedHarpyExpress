@@ -49,6 +49,7 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.EMERGENCY_REVOLVER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.CEREMONIAL_DAGGER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.TRASH_ITEM, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.VAULT_KEY, itemStack, tooltipList);
         });
     }
 
