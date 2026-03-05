@@ -107,6 +107,7 @@ public interface GameConstants {
         return 0;
     };
     int MONEY_PER_KILL = 100;
+    int MONEY_PER_DEATH = 25;
     int PSYCHO_MODE_ARMOUR = 1;
 
     // Timers
@@ -115,6 +116,7 @@ public interface GameConstants {
     int BLACKOUT_MIN_DURATION = getInTicks(0, 15);
     int BLACKOUT_MAX_DURATION = getInTicks(0, 20);
     int TIME_ON_CIVILIAN_KILL = getInTicks(1, 0);
+    int TIME_ON_CIVILIAN_DEATH = getInTicks(0, 30);
 
     static int getInTicks(int minutes, int seconds) {
         return (minutes * 60 + seconds) * 20;

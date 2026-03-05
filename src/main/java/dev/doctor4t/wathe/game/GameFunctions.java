@@ -312,8 +312,23 @@ public class GameFunctions {
         }
 
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(victim.getWorld());
+        PlayerPoisonComponent poisonData = PlayerPoisonComponent.KEY.get(victim);
         if (gameWorldComponent.isInnocent(victim)) {
-            GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
+            if (killer != null && GameWorldComponent.KEY.get(killer.getWorld()).canUseKillerFeatures(killer)) {
+                GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
+            } else if ((poisonData.poisoner != null) && (poisonData.poisonTicks > -1)) {
+                PlayerShopComponent.KEY.get(victim.getWorld().getPlayerByUuid((poisonData.poisoner))).addToBalance(GameConstants.MONEY_PER_KILL);
+                GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
+            } else {
+                if (victim.getWorld() instanceof ServerWorld serverWorld) {
+                    for (ServerPlayerEntity p : serverWorld.getPlayers()) {
+                        if (gameWorldComponent.canUseKillerFeatures(p)) {
+                            PlayerShopComponent.KEY.get(p).addToBalance(GameConstants.MONEY_PER_DEATH);
+                        }
+                    }
+                }
+                GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_DEATH);
+            }
         }
 
         TrainVoicePlugin.addPlayer(victim.getUuid());
