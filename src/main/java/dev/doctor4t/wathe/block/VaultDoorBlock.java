@@ -48,8 +48,7 @@ public class VaultDoorBlock extends SmallDoorBlock {
                         if (isRightKey) {
                             if (isRightKey)
                                 world.playSound(null, lowerPos.getX() + .5f, lowerPos.getY() + 1, lowerPos.getZ() + .5f, WatheSounds.ITEM_LOCKPICK_DOOR, SoundCategory.BLOCKS, 1f, 1f);
-                            ItemStack itemStack = player.getMainHandStack();
-                            itemStack.damage(1, player, EquipmentSlot.MAINHAND);
+                            player.getMainHandStack().decrement(1);
                             entity.blast();
                             return open(state, world, entity, lowerPos);
                         } else {
