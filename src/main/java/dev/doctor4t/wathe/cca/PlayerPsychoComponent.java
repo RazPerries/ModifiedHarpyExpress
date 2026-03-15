@@ -5,6 +5,7 @@ import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.util.ShopEntry;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
@@ -65,6 +66,7 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
         if (ShopEntry.insertStackInFreeSlot(this.player, new ItemStack(WatheItems.BAT))) {
             this.setPsychoTicks(GameConstants.PSYCHO_TIMER);
             this.setArmour(GameConstants.PSYCHO_MODE_ARMOUR);
+            this.player.removeStatusEffect(StatusEffects.INVISIBILITY);
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
             gameWorldComponent.setPsychosActive(gameWorldComponent.getPsychosActive() + 1);
             return true;
