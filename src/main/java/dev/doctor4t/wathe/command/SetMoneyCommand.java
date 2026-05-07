@@ -17,26 +17,55 @@ public class SetMoneyCommand {
         dispatcher.register(
                 CommandManager.literal("wathe:setMoney")
                         .requires(source -> source.hasPermissionLevel(2))
-                        .then(
-                                CommandManager.argument("amount", IntegerArgumentType.integer(0))
-                                        .executes(context -> execute(context.getSource(), ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
-                                        .then(
-                                                CommandManager.argument("targets", EntityArgumentType.entities())
-                                                        .executes(context -> execute(context.getSource(), EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                        .then(CommandManager.literal("set")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
+                                        .executes(context -> set(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> set(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
                                         )
+                                )
+                        )
+                        .then(CommandManager.literal("add")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
+                                        .executes(context -> add(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> add(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                                        )
+                                )
+                        )
+                        .then(CommandManager.literal("remove")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0))
+                                        .executes(context -> remove(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> remove(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                                        )
+                                )
                         )
         );
     }
 
-    private static int execute(ServerCommandSource source, Collection<? extends Entity> targets, int amount) {
-
-        return Wathe.executeSupporterCommand(source,
-                () -> {
-                    for (Entity target : targets) {
-                        PlayerShopComponent.KEY.get(target).setBalance(amount);
-                    }
-                }
-        );
+    private static int set(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            PlayerShopComponent.KEY.get(target).setBalance(amount);
+        }
+        return 1;
     }
 
+    private static int add(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            PlayerShopComponent.KEY.get(target).setBalance(PlayerShopComponent.KEY.get(target).balance + amount);
+        }
+        return 1;
+    }
+
+    private static int remove(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            if (PlayerShopComponent.KEY.get(target).balance < amount) {
+                PlayerShopComponent.KEY.get(target).setBalance(0);
+            } else {
+                PlayerShopComponent.KEY.get(target).setBalance(PlayerShopComponent.KEY.get(target).balance - amount);
+            }
+        }
+        return 1;
+    }
 }

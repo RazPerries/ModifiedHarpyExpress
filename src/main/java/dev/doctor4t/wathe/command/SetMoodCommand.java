@@ -18,26 +18,51 @@ public class SetMoodCommand {
         dispatcher.register(
                 CommandManager.literal("wathe:setMood")
                         .requires(source -> source.hasPermissionLevel(2))
-                        .then(
-                                CommandManager.argument("amount", IntegerArgumentType.integer(0,100))
-                                        .executes(context -> execute(context.getSource(), ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
-                                        .then(
-                                                CommandManager.argument("targets", EntityArgumentType.entities())
-                                                        .executes(context -> execute(context.getSource(), EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                        .then(CommandManager.literal("set")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0, 100))
+                                        .executes(context -> set(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> set(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
                                         )
+                                )
+                        )
+                        .then(CommandManager.literal("add")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0, 100))
+                                        .executes(context -> add(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> add(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                                        )
+                                )
+                        )
+                        .then(CommandManager.literal("remove")
+                                .then(CommandManager.argument("amount", IntegerArgumentType.integer(0, 100))
+                                        .executes(context -> remove(ImmutableList.of(context.getSource().getEntityOrThrow()), IntegerArgumentType.getInteger(context, "amount")))
+                                        .then(CommandManager.argument("targets", EntityArgumentType.entities())
+                                                .executes(context -> remove(EntityArgumentType.getEntities(context, "targets"), IntegerArgumentType.getInteger(context, "amount")))
+                                        )
+                                )
                         )
         );
     }
 
-    private static int execute(ServerCommandSource source, Collection<? extends Entity> targets, int amount) {
-
-        return Wathe.executeSupporterCommand(source,
-                () -> {
-                    for (Entity target : targets) {
-                        PlayerMoodComponent.KEY.get(target).setMood(amount/100f);
-                    }
-                }
-        );
+    private static int set(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            PlayerMoodComponent.KEY.get(target).setMood(amount/100f);
+        }
+        return 1;
     }
 
+    private static int add(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            PlayerMoodComponent.KEY.get(target).setMood(PlayerMoodComponent.KEY.get(target).getMood() + (amount/100f));
+        }
+        return 1;
+    }
+
+    private static int remove(Collection<? extends Entity> targets, int amount) {
+        for (Entity target : targets) {
+            PlayerMoodComponent.KEY.get(target).setMood(PlayerMoodComponent.KEY.get(target).getMood() - (amount/100f));
+        }
+        return 1;
+    }
 }

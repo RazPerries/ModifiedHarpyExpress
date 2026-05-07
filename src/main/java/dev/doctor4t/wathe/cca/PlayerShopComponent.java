@@ -53,11 +53,6 @@ public class PlayerShopComponent implements AutoSyncedComponent, ServerTickingCo
         this.sync();
     }
 
-    public void addBalance(int amount) {
-        this.balance += amount;
-        this.sync();
-    }
-
     public void tryBuy(int index) {
         if (index < 0 || index >= GameConstants.SHOP_ENTRIES.size()) return;
         ShopEntry entry = GameConstants.SHOP_ENTRIES.get(index);
