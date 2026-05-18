@@ -93,8 +93,8 @@ public record GunShootPayload(int target) implements CustomPayload {
             }
 
             if (!player.isCreative() && mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
-                GameWorldComponent game = GameWorldComponent.KEY.get(player.getWorld());
                 Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
+                player.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.EMERGENCY_REVOLVER, 0));
                 player.getInventory().remove((s) -> s.isOf(emergency_revolver), 1, player.getInventory());
             }
 
