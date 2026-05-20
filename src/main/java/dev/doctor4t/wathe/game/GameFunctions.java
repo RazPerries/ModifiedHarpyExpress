@@ -30,6 +30,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -88,12 +89,16 @@ public class GameFunctions {
         GameWorldComponent game = GameWorldComponent.KEY.get(world);
         MapVariablesWorldComponent areas = MapVariablesWorldComponent.KEY.get(world);
         int playerCount = Math.toIntExact(world.getPlayers().stream().filter(serverPlayerEntity -> (areas.getReadyArea().contains(serverPlayerEntity.getPos()))).count());
+        MinecraftServer server = world.getServer();
         game.setGameMode(gameMode);
         game.setMapEffect(mapEffect);
         GameTimeComponent.KEY.get(world).setResetTime(time);
 
         if (playerCount >= gameMode.minPlayerCount) {
             game.setGameStatus(GameWorldComponent.GameStatus.STARTING);
+            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), "kill @e[type=wathe:player_body]");
+            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), "kill @e[type=item]");
+            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), "effect clear @a");
         } else {
             for (ServerPlayerEntity player : world.getPlayers()) {
                 player.sendMessage(Text.translatable("game.start_error.not_enough_players", gameMode.minPlayerCount), true);
@@ -104,6 +109,9 @@ public class GameFunctions {
     public static void stopGame(ServerWorld world) {
         GameWorldComponent component = GameWorldComponent.KEY.get(world);
         component.setGameStatus(GameWorldComponent.GameStatus.STOPPING);
+        MinecraftServer server = world.getServer();
+        server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), "kill @e[type=item]");
+        server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), "effect clear @a");
     }
 
     public static void initializeGame(ServerWorld serverWorld) {
@@ -142,6 +150,7 @@ public class GameFunctions {
         // teleport players to play area
         for (ServerPlayerEntity player : players) {
             player.changeGameMode(net.minecraft.world.GameMode.ADVENTURE);
+            player.getInventory().selectedSlot = 8;
             Vec3d pos = player.getPos().add(Vec3d.of(areas.getPlayAreaOffset()));
             player.requestTeleport(pos.getX(), pos.getY() + 1, pos.getZ());
         }
