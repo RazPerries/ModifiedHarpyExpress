@@ -13,6 +13,7 @@ import dev.doctor4t.wathe.client.gui.TimeRenderer;
 import dev.doctor4t.wathe.client.model.WatheModelLayers;
 import dev.doctor4t.wathe.client.model.item.KnifeModelLoadingPlugin;
 import dev.doctor4t.wathe.client.render.block_entity.PlateBlockEntityRenderer;
+import dev.doctor4t.wathe.client.render.block_entity.SecurityItemHolderEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.SmallDoorBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.WheelBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.entity.FirecrackerEntityRenderer;
@@ -141,6 +142,7 @@ public class WatheClient implements ClientModInitializer {
                 WatheBlocks.BARRIER_PANEL,
                 WatheBlocks.FOOD_PLATTER,
                 WatheBlocks.DRINK_TRAY,
+                WatheBlocks.SECURITY_ITEM_HOLDER,
                 WatheBlocks.LIGHT_BARRIER,
                 WatheBlocks.HORN,
                 WatheBlocks.ROUND_CONFIRMER
@@ -202,6 +204,10 @@ public class WatheClient implements ClientModInitializer {
         BlockEntityRendererFactories.register(
                 WatheBlockEntities.BEVERAGE_PLATE,
                 PlateBlockEntityRenderer::new
+        );
+        BlockEntityRendererFactories.register(
+                WatheBlockEntities.SECURITY_ITEM_HOLDER,
+                SecurityItemHolderEntityRenderer::new
         );
         BlockEntityRendererFactories.register(WatheBlockEntities.HORN, HornBlockEntityRenderer::new);
 

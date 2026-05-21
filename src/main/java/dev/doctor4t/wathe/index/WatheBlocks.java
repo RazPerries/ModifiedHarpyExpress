@@ -285,6 +285,13 @@ public interface WatheBlocks {
                     .sounds(BlockSoundGroup.CHERRY_WOOD)
                     .breakInstantly()
     ), WatheItems.DECORATION_GROUP);
+    Block SECURITY_ITEM_HOLDER = registrar.createWithItem("security_item_holder", new SecurityItemHolderBlock(
+            AbstractBlock.Settings.copy(Blocks.WHITE_GLAZED_TERRACOTTA)
+                    .nonOpaque()
+                    .sounds(BlockSoundGroup.METAL)
+                    .breakInstantly()
+                    .noCollision()
+    ), WatheItems.DECORATION_GROUP);
     Block CHIMNEY = registrar.createWithItem("chimney", new ChimneyBlock(AbstractBlock.Settings.copy(Blocks.BEDROCK).noCollision()), WatheItems.DECORATION_GROUP);
 
     // Op

@@ -338,6 +338,7 @@ public class WatheModelGen extends FabricModelProvider {
         generator.registerSimpleCubeAll(WatheBlocks.BLUE_MOQUETTE);
         generator.registerSimpleState(WatheBlocks.FOOD_PLATTER);
         generator.registerNorthDefaultHorizontalRotation(WatheBlocks.DRINK_TRAY);
+        generator.registerSimpleState(WatheBlocks.SECURITY_ITEM_HOLDER);
         this.registerPanel(generator, WatheBlocks.BARRIER_PANEL, TextureMap.getId(WatheBlocks.BARRIER_PANEL));
 
         generator.registerBuiltinWithParticle(WatheBlocks.LIGHT_BARRIER, WatheBlocks.LIGHT_BARRIER.asItem());
