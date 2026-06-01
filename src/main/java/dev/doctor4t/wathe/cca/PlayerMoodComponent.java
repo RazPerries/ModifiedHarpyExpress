@@ -34,7 +34,6 @@ import java.util.*;
 import java.util.function.Function;
 
 import static dev.doctor4t.wathe.Wathe.isSkyVisibleAdjacent;
-import static dev.doctor4t.wathe.cca.PlayerInstinctComponent.TASK_INSTINCT_REGEN;
 
 public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingComponent, ClientTickingComponent {
     public static final ComponentKey<PlayerMoodComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("mood"), PlayerMoodComponent.class);
@@ -144,7 +143,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
                 this.setMood(this.mood + GameConstants.MOOD_GAIN);
 
                 PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(this.player);
-                instinctComponent.setInstinctCharge(instinctComponent.getCharge() + TASK_INSTINCT_REGEN);
+                instinctComponent.setInstinctCharge(instinctComponent.getCharge() + instinctComponent.TASK_INSTINCT_REGEN);
 
                 if (this.player instanceof ServerPlayerEntity tempPlayer)
                     ServerPlayNetworking.send(tempPlayer, new TaskCompletePayload());

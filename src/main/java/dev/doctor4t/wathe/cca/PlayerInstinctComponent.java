@@ -20,14 +20,15 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public enum InstinctCase {PRESS, HOLD, RELEASE}
 
     private final PlayerEntity player;
-    private float instinctCharge = 100.0f;
-    private static final float MAX_CHARGE = 100.0f;
-    private static final float ACTIVATION_THRESHOLD = 10.0f;
-    private static final float INITIAL_DRAIN = 3.0f;
-    private static final float HOLD_DRAIN_PER_SECOND = 0.8f;
-    private static final float RECHARGE_PER_SECOND = 0.5f;
-    private static final int RECHARGE_DELAY_TICKS = 60;
-    public static final float TASK_INSTINCT_REGEN = 15.0f;
+
+    public float instinctCharge = 100.0f;
+    public float MAX_CHARGE = 100.0f;
+    public float ACTIVATION_THRESHOLD = 10.0f;
+    public float INITIAL_DRAIN = 3.0f;
+    public float HOLD_DRAIN_PER_SECOND = 0.8f;
+    public float RECHARGE_PER_SECOND = 0.5f;
+    public int RECHARGE_DELAY_TICKS = 60;
+    public float TASK_INSTINCT_REGEN = 15.0f;
 
     public float High_Threshold = 0.70f;
     public float Mid_Threshold = 0.40f;
@@ -76,7 +77,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
             this.player.sendMessage(Text.literal("You must have over 10% instinct to use.").formatted(Formatting.DARK_RED), true);
         }
         if (hasActivationCharge()) {
-            this.instinctCharge = Math.max(0, this.instinctCharge - INITIAL_DRAIN);
+            this.instinctCharge = Math.max(0, this.instinctCharge - this.INITIAL_DRAIN);
             this.INSTINCT_ACTIVE = true;
             this.ticksSinceLastUse = 0;
             this.sync();
@@ -86,12 +87,12 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public void onInstinctHeld() {
         this.currentCase = InstinctCase.HOLD;
         if (!this.INSTINCT_ACTIVE && hasActivationCharge()) {
-            this.instinctCharge = Math.max(0, this.instinctCharge - INITIAL_DRAIN);
+            this.instinctCharge = Math.max(0, this.instinctCharge - this.INITIAL_DRAIN);
             this.INSTINCT_ACTIVE = true;
         }
 
         if (this.INSTINCT_ACTIVE) {
-            this.instinctCharge -= HOLD_DRAIN_PER_SECOND / 20f;
+            this.instinctCharge -= this.HOLD_DRAIN_PER_SECOND / 20f;
 
             if (this.instinctCharge <= 0) {
                 this.INSTINCT_ACTIVE = false;
@@ -121,7 +122,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public InstinctCase getCase() {return this.currentCase;}
 
     public void setInstinctCharge(float charge) {
-        this.instinctCharge = Math.clamp(charge, 0f, MAX_CHARGE);
+        this.instinctCharge = Math.clamp(charge, 0f, this.MAX_CHARGE);
         this.sync();
     }
 

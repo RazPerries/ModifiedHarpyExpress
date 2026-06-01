@@ -3,7 +3,6 @@ package dev.doctor4t.wathe.command;
 import com.google.common.collect.ImmutableList;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import net.minecraft.command.argument.EntityArgumentType;
 import net.minecraft.entity.Entity;

@@ -10,6 +10,7 @@ import dev.doctor4t.wathe.api.event.AllowPlayerPunching;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.cca.PlayerPoisonComponent;
+import dev.doctor4t.wathe.cca.PlayerStaminaComponent;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheDataComponentTypes;
@@ -69,13 +70,14 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @Inject(method = "tickMovement", at = @At("HEAD"))
     public void wathe$limitSprint(CallbackInfo ci) {
         GameWorldComponent gameComponent = GameWorldComponent.KEY.get(this.getWorld());
+        PlayerStaminaComponent playerStaminaComponent = PlayerStaminaComponent.KEY.get(this);
         if (GameFunctions.isPlayerAliveAndSurvival((PlayerEntity) (Object) this) && gameComponent != null && gameComponent.isRunning()) {
             Role role = gameComponent.getRole((PlayerEntity) (Object) this);
             if (role != null && role.getMaxSprintTime() >= 0) {
                 if (this.isSprinting()) {
-                    sprintingTicks = Math.max(sprintingTicks - 1, 0);
+                    sprintingTicks = Math.max(sprintingTicks - playerStaminaComponent.getStaminaDrain(), 0);
                 } else {
-                    sprintingTicks = Math.min(sprintingTicks + 0.25f, role.getMaxSprintTime());
+                    sprintingTicks = Math.min(sprintingTicks + playerStaminaComponent.getStaminaRegeneration(), role.getMaxSprintTime() * playerStaminaComponent.getStaminaMultiplier());
                 }
 
                 if (sprintingTicks <= 0) {
