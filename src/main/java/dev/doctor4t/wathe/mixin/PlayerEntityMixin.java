@@ -70,16 +70,15 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @Inject(method = "tickMovement", at = @At("HEAD"))
     public void wathe$limitSprint(CallbackInfo ci) {
         GameWorldComponent gameComponent = GameWorldComponent.KEY.get(this.getWorld());
-        PlayerStaminaComponent playerStaminaComponent = PlayerStaminaComponent.KEY.get(this);
         if (GameFunctions.isPlayerAliveAndSurvival((PlayerEntity) (Object) this) && gameComponent != null && gameComponent.isRunning()) {
             Role role = gameComponent.getRole((PlayerEntity) (Object) this);
             if (role != null && role.getMaxSprintTime() >= 0) {
+                PlayerStaminaComponent playerStaminaComponent = PlayerStaminaComponent.KEY.get(this);
                 if (this.isSprinting()) {
                     sprintingTicks = Math.max(sprintingTicks - playerStaminaComponent.getStaminaDrain(), 0);
                 } else {
-                    sprintingTicks = Math.min(sprintingTicks + playerStaminaComponent.getStaminaRegeneration(), role.getMaxSprintTime() * playerStaminaComponent.getStaminaMultiplier());
+                    sprintingTicks = Math.min(sprintingTicks + playerStaminaComponent.getStaminaRegeneration(), (role.getMaxSprintTime() + playerStaminaComponent.getAdditionalStamina()));
                 }
-
                 if (sprintingTicks <= 0) {
                     this.setSprinting(false);
                 }

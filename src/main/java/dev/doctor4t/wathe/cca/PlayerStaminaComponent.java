@@ -1,6 +1,7 @@
 package dev.doctor4t.wathe.cca;
 
 import dev.doctor4t.wathe.Wathe;
+import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -13,7 +14,7 @@ public class PlayerStaminaComponent implements AutoSyncedComponent {
     public static final ComponentKey<PlayerStaminaComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("stamina"), PlayerStaminaComponent.class);
     private final PlayerEntity player;
 
-    public float staminaMultiplier = 1f;
+    public float additionalStamina = GameConstants.getInTicks(0, 90);
     public float staminaDrain = 1f;
     public float staminaRegeneration = 0.25f;
 
@@ -23,30 +24,22 @@ public class PlayerStaminaComponent implements AutoSyncedComponent {
     public void sync() {KEY.sync(this.player);}
 
     public void reset() {
-        this.staminaMultiplier = 1f;
+        this.additionalStamina = GameConstants.getInTicks(0, 90);
         this.staminaDrain = 1f;
         this.staminaRegeneration = 0.25f;
         this.sync();
     }
 
-    public float getStaminaMultiplier() {
-        return staminaMultiplier;
+    public float getAdditionalStamina() {
+        return this.additionalStamina;
     }
 
     public float getStaminaDrain() {
-        return staminaDrain;
+        return this.staminaDrain;
     }
 
     public float getStaminaRegeneration() {
-        return staminaRegeneration;
-    }
-
-    public void setStaminaMultiplier(float multiplier){this.staminaMultiplier = multiplier;}
-
-    public void setStaminaDrain(float drain){this.staminaDrain = drain;}
-
-    public void setStaminaRegeneration(float regen){
-        this.staminaRegeneration = regen;
+        return this.staminaRegeneration;
     }
 
     @Override

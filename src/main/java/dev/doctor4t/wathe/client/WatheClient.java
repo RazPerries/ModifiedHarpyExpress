@@ -463,12 +463,10 @@ public class WatheClient implements ClientModInitializer {
 
             if (component.isINSTINCT_ACTIVE()) {
                 boolean result = component.getCharge() > 0;
-                // System.out.println("INSTINCT_ACTIVE=true, charge=" + component.getCharge() + ", returning " + result);
                 return result;
             }
 
             boolean result = component.hasActivationCharge();
-            // System.out.println("INSTINCT_ACTIVE=false, charge=" + component.getCharge() + ", hasActivation=" + result);
             return result;
         }
 

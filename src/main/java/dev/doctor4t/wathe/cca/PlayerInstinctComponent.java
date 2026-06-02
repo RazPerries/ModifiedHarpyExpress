@@ -1,8 +1,6 @@
 package dev.doctor4t.wathe.cca;
 
 import dev.doctor4t.wathe.Wathe;
-import dev.doctor4t.wathe.util.InstinctUseC2SPayload;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -22,13 +20,14 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     private final PlayerEntity player;
 
     public float instinctCharge = 100.0f;
-    public float MAX_CHARGE = 100.0f;
     public float ACTIVATION_THRESHOLD = 10.0f;
+    public int RECHARGE_DELAY_TICKS = 60;
+    public float TASK_INSTINCT_REGEN = 15.0f;
+
+    public float MAX_CHARGE = 100.0f;
     public float INITIAL_DRAIN = 3.0f;
     public float HOLD_DRAIN_PER_SECOND = 0.8f;
     public float RECHARGE_PER_SECOND = 0.5f;
-    public int RECHARGE_DELAY_TICKS = 60;
-    public float TASK_INSTINCT_REGEN = 15.0f;
 
     public float High_Threshold = 0.70f;
     public float Mid_Threshold = 0.40f;
@@ -44,7 +43,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public void sync() {KEY.sync(this.player);}
 
     public void reset() {
-        this.instinctCharge = MAX_CHARGE;
+        this.instinctCharge = getMAX_CHARGE();
         this.ticksSinceLastUse = 0;
         this.currentCase = InstinctCase.RELEASE;
         this.INSTINCT_ACTIVE = false;
@@ -61,8 +60,8 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
 
         this.ticksSinceLastUse++;
 
-        if (this.ticksSinceLastUse >= RECHARGE_DELAY_TICKS && this.instinctCharge < MAX_CHARGE) {
-            this.instinctCharge = Math.min(MAX_CHARGE, this.instinctCharge + (RECHARGE_PER_SECOND / 20f));
+        if (this.ticksSinceLastUse >= RECHARGE_DELAY_TICKS && this.instinctCharge < getMAX_CHARGE()) {
+            this.instinctCharge = Math.min(getMAX_CHARGE(), this.instinctCharge + (getRECHARGE_PER_SECOND() / 20f));
             shouldSync = true;
         }
 
@@ -77,7 +76,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
             this.player.sendMessage(Text.literal("You must have over 10% instinct to use.").formatted(Formatting.DARK_RED), true);
         }
         if (hasActivationCharge()) {
-            this.instinctCharge = Math.max(0, this.instinctCharge - this.INITIAL_DRAIN);
+            this.instinctCharge = Math.max(0, this.instinctCharge - getINITIAL_DRAIN());
             this.INSTINCT_ACTIVE = true;
             this.ticksSinceLastUse = 0;
             this.sync();
@@ -87,12 +86,12 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public void onInstinctHeld() {
         this.currentCase = InstinctCase.HOLD;
         if (!this.INSTINCT_ACTIVE && hasActivationCharge()) {
-            this.instinctCharge = Math.max(0, this.instinctCharge - this.INITIAL_DRAIN);
+            this.instinctCharge = Math.max(0, this.instinctCharge - getINITIAL_DRAIN());
             this.INSTINCT_ACTIVE = true;
         }
 
         if (this.INSTINCT_ACTIVE) {
-            this.instinctCharge -= this.HOLD_DRAIN_PER_SECOND / 20f;
+            this.instinctCharge -= getHOLD_DRAIN_PER_SECOND() / 20f;
 
             if (this.instinctCharge <= 0) {
                 this.INSTINCT_ACTIVE = false;
@@ -111,7 +110,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
         this.sync();
     }
 
-    public float getInstinctChargePercent() {return this.instinctCharge / MAX_CHARGE;}
+    public float getInstinctChargePercent() {return this.instinctCharge / getMAX_CHARGE();}
 
     public float getCharge() {return this.instinctCharge;}
 
@@ -122,31 +121,35 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
     public InstinctCase getCase() {return this.currentCase;}
 
     public void setInstinctCharge(float charge) {
-        this.instinctCharge = Math.clamp(charge, 0f, this.MAX_CHARGE);
+        this.instinctCharge = Math.clamp(charge, 0f, this.getMAX_CHARGE());
         this.sync();
+    }
+
+    public float getMAX_CHARGE() {
+        return this.MAX_CHARGE;
+    }
+
+    public float getHOLD_DRAIN_PER_SECOND() {
+        return this.HOLD_DRAIN_PER_SECOND;
+    }
+
+    public float getRECHARGE_PER_SECOND() {
+        return this.RECHARGE_PER_SECOND;
+    }
+
+    public float getINITIAL_DRAIN() {
+        return this.INITIAL_DRAIN;
     }
 
     @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         tag.putFloat("instinctCharge", this.instinctCharge);
         tag.putInt("ticksSinceLastUse", this.ticksSinceLastUse);
-        tag.putBoolean("INSTINCT_ACTIVE", this.INSTINCT_ACTIVE);
-        tag.putString("currentCase", this.currentCase.name());
     }
 
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
-        this.instinctCharge = tag.contains("instinctCharge") ? tag.getFloat("instinctCharge") : MAX_CHARGE;
+        this.instinctCharge = tag.contains("instinctCharge") ? tag.getFloat("instinctCharge") : getMAX_CHARGE();
         this.ticksSinceLastUse = tag.contains("ticksSinceLastUse") ? tag.getInt("ticksSinceLastUse") : 0;
-        this.INSTINCT_ACTIVE = tag.contains("INSTINCT_ACTIVE") ? tag.getBoolean("INSTINCT_ACTIVE") : false;
-        if (tag.contains("currentCase")) {
-            try {
-                this.currentCase = InstinctCase.valueOf(tag.getString("currentCase"));
-            } catch (IllegalArgumentException e) {
-                this.currentCase = InstinctCase.RELEASE;
-            }
-        } else {
-            this.currentCase = InstinctCase.RELEASE;
-        }
     }
 }
