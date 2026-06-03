@@ -54,6 +54,8 @@ import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -75,7 +77,6 @@ public class WatheClient implements ClientModInitializer {
     public static KeyBinding instinctKeybind;
     public static float prevInstinctLightLevel = -.04f;
     public static float instinctLightLevel = -.04f;
-    private static boolean wasInstinctPressed = false;
 
     public static boolean shouldDisableHudAndDebug() {
         MinecraftClient client = MinecraftClient.getInstance();
@@ -254,24 +255,6 @@ public class WatheClient implements ClientModInitializer {
             }
             instinctLightLevel = MathHelper.clamp(instinctLightLevel, -.04f, .5f);
 
-            ClientPlayerEntity localPlayer = MinecraftClient.getInstance().player;
-            if (localPlayer != null && isKiller() && isPlayerAliveAndInSurvival()) {
-                boolean isCurrentlyPressed = instinctKeybind.isPressed();
-                PlayerInstinctComponent component = PlayerInstinctComponent.KEY.get(localPlayer);
-
-                if (isCurrentlyPressed && !wasInstinctPressed) {
-                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.PRESS));
-                    wasInstinctPressed = true;
-                } else if (isCurrentlyPressed && wasInstinctPressed) {
-                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.HOLD));
-                } else if (!isCurrentlyPressed && wasInstinctPressed) {
-                    ClientPlayNetworking.send(new InstinctUseC2SPayload(InstinctUseC2SPayload.InstinctAction.RELEASE));
-                    wasInstinctPressed = false;
-                }
-            } else {
-                wasInstinctPressed = false;
-            }
-
             // Cache player entries
             for (AbstractClientPlayerEntity player : clientWorld.getPlayers()) {
                 ClientPlayNetworkHandler networkHandler = MinecraftClient.getInstance().getNetworkHandler();
@@ -405,12 +388,12 @@ public class WatheClient implements ClientModInitializer {
                         return -1;
                     }
                     else if (instinctCharge < instinctComponent.Mid_Threshold) {
-                        if (distance > 40 * 40) {
+                        if (distance > instinctComponent.Short_Distance * instinctComponent.Short_Distance) {
                             return -1;
                         }
                     }
                     else if (instinctCharge < instinctComponent.High_Threshold) {
-                        if (distance > 80 * 80) {
+                        if (distance > instinctComponent.Long_Distance * instinctComponent.Long_Distance) {
                             return -1;
                         }
                     }
@@ -455,21 +438,25 @@ public class WatheClient implements ClientModInitializer {
         }
 
         if (isKiller() && isPlayerAliveAndInSurvival()) {
-            PlayerInstinctComponent component = PlayerInstinctComponent.KEY.get(MinecraftClient.getInstance().player);
+            PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(MinecraftClient.getInstance().player);
+            if (instinctComponent.ticksSinceLastUse == -1) instinctComponent.ticksSinceLastUse = 0;
 
             if (!instinctKeybind.isPressed()) {
-                return false;
+                ClientPlayNetworking.send(new InstinctUseC2SPayload(false));
             }
 
-            if (component.isINSTINCT_ACTIVE()) {
-                boolean result = component.getCharge() > 0;
-                return result;
-            }
+            // If instinct is being held
+            if (instinctKeybind.isPressed() && instinctComponent.ticksSinceLastUse == 0) {
+                    return instinctComponent.getCharge() > 0;
 
-            boolean result = component.hasActivationCharge();
-            return result;
+            // If instinct is pressed
+            } else if (instinctKeybind.isPressed() && instinctComponent.ticksSinceLastUse > 0) {
+                if (instinctComponent.getCharge() >= instinctComponent.ACTIVATION_THRESHOLD) {
+                    ClientPlayNetworking.send(new InstinctUseC2SPayload(true));
+                    return true;
+                } else {MinecraftClient.getInstance().player.sendMessage(Text.literal("You must have over 10% instinct to use.").formatted(Formatting.DARK_RED), true);}
+            }
         }
-
         return false;
     }
 
