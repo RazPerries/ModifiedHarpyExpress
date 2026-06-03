@@ -3,10 +3,7 @@ package dev.doctor4t.wathe.block;
 import com.mojang.serialization.MapCodec;
 import dev.doctor4t.wathe.block_entity.SecurityItemHolderBlockEntity;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheBlockEntities;
-import dev.doctor4t.wathe.index.WatheDataComponentTypes;
-import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.tag.WatheItemTags;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
@@ -83,19 +80,9 @@ public class SecurityItemHolderBlock extends BlockWithEntity {
             }
         }
 
-        // If Security Item Holder is Whitelisted to Specific Roles
+        // If Security Item Holder whitelist is enabled
         if (!isWhiteListed) {
-            GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
-            switch (blockEntity.getWhitelist().toLowerCase()) {
-                case "killer":
-                    if (gameWorldComponent.canUseKillerFeatures(player)) isWhiteListed = true;
-                    break;
-                case "innocent":
-                    if (gameWorldComponent.isInnocent(player)) isWhiteListed = true;
-                    break;
-                default:
-                    break;
-            }
+            isWhiteListed = checkWhiteList(blockEntity, player);
         }
 
         if (player.getStackInHand(Hand.MAIN_HAND).isEmpty()) {
@@ -105,7 +92,7 @@ public class SecurityItemHolderBlock extends BlockWithEntity {
             // If player already has the item in Holder
             boolean hasPlatterItem = false;
 
-            if (isWhiteListed) {
+            if (isWhiteListed && !player.isCreative()) {
                 for (ItemStack platterItem : platter) {
                     for (int i = 0; i < player.getInventory().size(); i++) {
                         ItemStack invItem = player.getInventory().getStack(i);
@@ -123,7 +110,7 @@ public class SecurityItemHolderBlock extends BlockWithEntity {
                 }
             }
 
-            if (!hasPlatterItem && (isWhiteListed || player.isCreative())) {
+            if ((!hasPlatterItem && isWhiteListed) || player.isCreative()) {
                 ItemStack randomItem = platter.get(world.random.nextInt(platter.size()));
                 randomItem.setCount(1);
                 randomItem.set(DataComponentTypes.MAX_STACK_SIZE, 1);
@@ -135,6 +122,20 @@ public class SecurityItemHolderBlock extends BlockWithEntity {
 
         return ActionResult.PASS;
     }
+
+    public boolean checkWhiteList(SecurityItemHolderBlockEntity blockEntity, PlayerEntity player) {
+        GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(player.getWorld());
+        String whitelist = blockEntity.getWhitelist().toLowerCase();
+        if (whitelist.contains(("innocent"))) {
+            if (gameWorldComponent.isInnocent(player)) return true;
+        }
+        if (whitelist.contains(("killer"))) {
+            if (gameWorldComponent.canUseKillerFeatures(player)) return true;
+        }
+
+        return false;
+    }
+
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull World world, BlockState state, BlockEntityType<T> type) {
