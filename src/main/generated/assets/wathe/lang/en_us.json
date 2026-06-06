@@ -306,6 +306,8 @@
   "item.wathe.mojito": "Mojito",
   "item.wathe.note": "Note",
   "item.wathe.note.tooltip": "Write a message and pin it for others to see\nSneak-use to write a message, then use on a wall or floor to place\nInvisible in hand",
+  "item.wathe.clue": "Clue",
+  "item.wathe.clue.tooltip": "Used as currency for vending machines or to be redeemed (crouch + right-click to redeem).\nFor Killers: Have a stack of 8 clues to redeem for 75 coins.\nFor Civilians: Have a stack of 16 clues to redeem an emergency revolver.\nHave a stack of 8 clues to use on a vending machine for items.",
   "item.wathe.old_fashioned": "Old Fashioned",
   "item.wathe.poison_vial": "Poison Vial",
   "item.wathe.poison_vial.tooltip": "Slip in food or drinks to poison the next pickup",

@@ -50,6 +50,7 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.CEREMONIAL_DAGGER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.TRASH_ITEM, itemStack, tooltipList);
             addTooltipForItem(WatheItems.VAULT_KEY, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.CLUE, itemStack, tooltipList);
         });
     }
 

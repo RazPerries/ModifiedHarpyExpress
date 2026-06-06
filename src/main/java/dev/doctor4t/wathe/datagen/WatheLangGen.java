@@ -112,6 +112,7 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add(TextUtils.getItemTranslationKey(WatheItems.NOTE) + ".tooltip", "Write a message and pin it for others to see\nSneak-use to write a message, then use on a wall or floor to place\nInvisible in hand");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.TRASH_ITEM) + ".tooltip", "Hold out an item and buy this to delete it from your inventory\nWARNING: There are no fail-safes if you delete the wrong item\nBe absolutely sure to hold out the right item before buying!\nBlacklisted Deletions: Key, Bat, Revolver, Master Key");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.VAULT_KEY) + ".tooltip", "Used to open a vault door, one time use!\nOnce used, the vault door will remain open for the rest of the match");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.CLUE) + ".tooltip", "Used as currency for vending machines or to be redeemed (crouch + right-click to redeem).\nFor Killers: Have a stack of 8 clues to redeem for 75 coins.\nFor Civilians: Have a stack of 16 clues to redeem an emergency revolver.\nHave a stack of 8 clues to use on a vending machine for items.");
 
         builder.add("game.win.killers", "The killers reached their kill count, they win!");
         builder.add("game.win.passengers", "All killers were eliminated: the passengers win!");

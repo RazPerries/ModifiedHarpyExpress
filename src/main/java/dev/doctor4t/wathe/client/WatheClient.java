@@ -16,6 +16,7 @@ import dev.doctor4t.wathe.client.render.block_entity.PlateBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.SecurityItemHolderEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.SmallDoorBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.WheelBlockEntityRenderer;
+import dev.doctor4t.wathe.client.render.entity.ClueEntityRenderer;
 import dev.doctor4t.wathe.client.render.entity.FirecrackerEntityRenderer;
 import dev.doctor4t.wathe.client.render.entity.HornBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.entity.NoteEntityRenderer;
@@ -100,6 +101,7 @@ public class WatheClient implements ClientModInitializer {
         EntityRendererRegistry.register(WatheEntities.FIRECRACKER, FirecrackerEntityRenderer::new);
         EntityRendererRegistry.register(WatheEntities.GRENADE, FlyingItemEntityRenderer::new);
         EntityRendererRegistry.register(WatheEntities.NOTE, NoteEntityRenderer::new);
+        EntityRendererRegistry.register(WatheEntities.CLUE, ClueEntityRenderer::new);
 
         // Register entity model layers
         WatheModelLayers.initialize();
