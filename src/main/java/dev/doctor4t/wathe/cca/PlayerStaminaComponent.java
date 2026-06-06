@@ -14,7 +14,7 @@ public class PlayerStaminaComponent implements AutoSyncedComponent {
     public static final ComponentKey<PlayerStaminaComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("stamina"), PlayerStaminaComponent.class);
     private final PlayerEntity player;
 
-    public float additionalStamina = GameConstants.getInTicks(0, 90);
+    public float additionalStamina = 0;
     public float staminaDrain = 1f;
     public float staminaRegeneration = 0.25f;
 
@@ -24,7 +24,7 @@ public class PlayerStaminaComponent implements AutoSyncedComponent {
     public void sync() {KEY.sync(this.player);}
 
     public void reset() {
-        this.additionalStamina = GameConstants.getInTicks(0, 90);
+        this.additionalStamina = 0;
         this.staminaDrain = 1f;
         this.staminaRegeneration = 0.25f;
         this.sync();
