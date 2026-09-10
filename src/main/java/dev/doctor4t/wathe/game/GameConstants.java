@@ -29,17 +29,17 @@ public interface GameConstants {
     Map<Item, Integer> ITEM_COOLDOWNS = new HashMap<>();
 
     static void init() {
-        ITEM_COOLDOWNS.put(WatheItems.KNIFE, getInTicks(1, 0));
+        ITEM_COOLDOWNS.put(WatheItems.KNIFE, getInTicks(0, 50));
         ITEM_COOLDOWNS.put(WatheItems.REVOLVER, getInTicks(0, 10));
         ITEM_COOLDOWNS.put(WatheItems.DERRINGER, getInTicks(0, 1));
         ITEM_COOLDOWNS.put(WatheItems.EMERGENCY_REVOLVER, getInTicks(0, 10));
-        ITEM_COOLDOWNS.put(WatheItems.GRENADE, getInTicks(0, 0));
+        ITEM_COOLDOWNS.put(WatheItems.GRENADE, getInTicks(0, 10));
         ITEM_COOLDOWNS.put(WatheItems.LOCKPICK, getInTicks(0, 0));
         ITEM_COOLDOWNS.put(WatheItems.CROWBAR, getInTicks(0, 10));
-        ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(2, 0));
-        ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(3, 0));
-        ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(3, 0));
-        ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
+        ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(1, 20));
+        ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(2, 0));
+        ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(2, 0));
+        ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 25));
     }
 
     int JAMMED_DOOR_TIME = getInTicks(0, 40);
@@ -60,17 +60,10 @@ public interface GameConstants {
     float DEPRESSIVE_MOOD_THRESHOLD = 0.2f;
     float ITEM_PSYCHOSIS_CHANCE = .5f; // in percent
     int ITEM_PSYCHOSIS_REROLL_TIME = 200;
-    /*
-    My suggested changes
-    Grenade: 350 -> 300
-    Lockpick 50 -> 75
-    Body Bag 200 -> 125
-    Poison Vial 100 -> 75
-     */
     // Shop Variables
     List<ShopEntry> SHOP_ENTRIES = Util.make(new ArrayList<>(), entries -> {
         entries.add(new ShopEntry(WatheItems.KNIFE.getDefaultStack(), 50, ShopEntry.Type.WEAPON));
-        entries.add(new ShopEntry(WatheItems.CEREMONIAL_DAGGER.getDefaultStack(), 175, ShopEntry.Type.WEAPON));
+        entries.add(new ShopEntry(WatheItems.CEREMONIAL_DAGGER.getDefaultStack(), 150, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.EMERGENCY_REVOLVER.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.GRENADE.getDefaultStack(), 300, ShopEntry.Type.WEAPON));
         entries.add(new ShopEntry(WatheItems.PSYCHO_MODE.getDefaultStack(), 300, ShopEntry.Type.WEAPON) {
@@ -79,12 +72,12 @@ public interface GameConstants {
                 return PlayerShopComponent.usePsychoMode(player);
             }
         });
-        entries.add(new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 75, ShopEntry.Type.POISON));
-        entries.add(new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 50, ShopEntry.Type.POISON));
+        entries.add(new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 60, ShopEntry.Type.POISON));
+        entries.add(new ShopEntry(WatheItems.SCORPION.getDefaultStack(), 40, ShopEntry.Type.POISON));
         entries.add(new ShopEntry(WatheItems.FIRECRACKER.getDefaultStack(), 10, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.LOCKPICK.getDefaultStack(), 75, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.CROWBAR.getDefaultStack(), 25, ShopEntry.Type.TOOL));
-        entries.add(new ShopEntry(WatheItems.BODY_BAG.getDefaultStack(), 125, ShopEntry.Type.TOOL));
+        entries.add(new ShopEntry(WatheItems.BODY_BAG.getDefaultStack(), 90, ShopEntry.Type.TOOL));
         entries.add(new ShopEntry(WatheItems.BLACKOUT.getDefaultStack(), 200, ShopEntry.Type.TOOL) {
             @Override
             public boolean onBuy(@NotNull PlayerEntity player) {
@@ -115,8 +108,8 @@ public interface GameConstants {
     int FIRECRACKER_TIMER = getInTicks(0, 15);
     int BLACKOUT_MIN_DURATION = getInTicks(0, 15);
     int BLACKOUT_MAX_DURATION = getInTicks(0, 20);
-    int TIME_ON_CIVILIAN_KILL = getInTicks(1, 0);
-    int TIME_ON_CIVILIAN_DEATH = getInTicks(0, 30);
+    int TIME_ON_CIVILIAN_KILL = getInTicks(0, 50);
+    int TIME_ON_CIVILIAN_DEATH = getInTicks(0, 25);
 
     static int getInTicks(int minutes, int seconds) {
         return (minutes * 60 + seconds) * 20;
