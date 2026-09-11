@@ -66,7 +66,7 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
             if (!this.isInstinctActive) {
                 this.ticksSinceLastUse++;
 
-                if (this.instinctCharge < this.getMAX_CHARGE() && this.ticksSinceLastUse < RECHARGE_DELAY_TICKS) {
+                if (this.instinctCharge < this.getMAX_CHARGE() && this.ticksSinceLastUse > RECHARGE_DELAY_TICKS) {
                     this.instinctCharge = Math.min(this.getMAX_CHARGE(), this.instinctCharge + (this.getRECHARGE_PER_SECOND() / 20f));
                 }
             }
