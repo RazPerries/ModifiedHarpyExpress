@@ -1,12 +1,9 @@
 package dev.doctor4t.wathe.api;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
