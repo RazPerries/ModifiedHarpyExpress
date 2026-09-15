@@ -18,8 +18,6 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.NotNull;
 
-import javax.swing.*;
-
 public class ClueItem extends Item implements AdventureUsable {
     public ClueItem(Settings settings) {
         super(settings);

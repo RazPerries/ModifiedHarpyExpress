@@ -14,10 +14,8 @@ import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.function.UnaryOperator;
 
 public abstract class HarpyExpressTrainMapEffect extends MapEffect {
     public HarpyExpressTrainMapEffect(Identifier identifier) {

@@ -1,7 +1,6 @@
 package dev.doctor4t.wathe.util;
 
 import dev.doctor4t.wathe.Wathe;
-import dev.doctor4t.wathe.index.tag.WatheItemTags;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

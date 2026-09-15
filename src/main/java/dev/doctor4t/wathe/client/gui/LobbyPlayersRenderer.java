@@ -1,6 +1,5 @@
 package dev.doctor4t.wathe.client.gui;
 
-import dev.doctor4t.ratatouille.util.TextUtils;
 import dev.doctor4t.wathe.cca.AutoStartComponent;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
