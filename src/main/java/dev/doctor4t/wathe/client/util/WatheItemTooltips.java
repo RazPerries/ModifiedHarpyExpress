@@ -51,6 +51,7 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.TRASH_ITEM, itemStack, tooltipList);
             addTooltipForItem(WatheItems.VAULT_KEY, itemStack, tooltipList);
             addTooltipForItem(WatheItems.CLUE, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.MALICE_BOOSTER, itemStack, tooltipList);
         });
     }
 

@@ -96,23 +96,24 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add("tip.derringer.used", "Used: cannot be shot anymore, get a kill for another chance!");
 
         builder.add("tip.cooldown", "On cooldown: %s");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.KNIFE) + ".tooltip", "Right-click, hold for a second and get close to your victim\nAfter a kill, cannot be used for 1 minute\nAttack to knock back / push a player (no cooldown)");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.CEREMONIAL_DAGGER) + ".tooltip", "Works identically to the standard knife.\nThis dagger has a 30 second cooldown after kill");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.KNIFE) + ".tooltip", "Right-click, hold for a second and get close to your victim\nAfter a kill, cannot be used for 50s\nAttack to knock back / push a player (no cooldown)");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.CEREMONIAL_DAGGER) + ".tooltip", "Works identically to the standard knife.\nThis dagger has a 30s cooldown after kill");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.REVOLVER) + ".tooltip", "Point, right-click and shoot\nDrops if you kill an innocent");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.DERRINGER) + ".tooltip", "Point, right-click and shoot\nCan only be shot once, so make it count!\nShot is replenished after a kill");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.GRENADE) + ".tooltip", "Right-click to throw, explodes on impact\nGood to clear groups of people, but be wary of the blast radius!\nSingle use, 5 minute cooldown");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.PSYCHO_MODE) + ".tooltip", "\"Do you like hurting other people?\"\nHides your identity and allows you to go crazy with a bat for 30 seconds\nBat kills on full swing and cannot be unselected for the duration of the ability\nActivated instantly upon purchase, 5 minute cooldown");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.GRENADE) + ".tooltip", "Right-click to throw, explodes on impact\nGood to clear groups of people, but be wary of the blast radius!\nSingle use");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.PSYCHO_MODE) + ".tooltip", "\"Do you like hurting other people?\"\nHides your identity and allows you to go crazy with a bat for 30 seconds\nBat kills on full swing and cannot be unselected for the duration of the ability\nActivated instantly upon purchase, 2 minute cooldown");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.POISON_VIAL) + ".tooltip", "Slip in food or drinks to poison the next pickup");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.FIRECRACKER) + ".tooltip", "Detonates 15 seconds after being placed on ground\nGood to simulate gunshots and lure people");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.SCORPION) + ".tooltip", "Slip in a bed to poison the next person looking for a rest");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.LOCKPICK) + ".tooltip", "Use on any locked door to open it\nLockpicks have a durability of 10 uses before breaking\nSneak-use on a door to jam it for 40 seconds (Jamming will break the lockpick!)");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.CROWBAR) + ".tooltip", "Use on any door to open it permanently");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.BODY_BAG) + ".tooltip", "Use on a dead body to bag it up and remove it\nSingle use, 5 minute cooldown");
-        builder.add(TextUtils.getItemTranslationKey(WatheItems.BLACKOUT) + ".tooltip", "Turn off all lights aboard for 15 to 20 seconds\nUse your instinct [left-alt] to see your targets in the dark\nActivated instantly on purchase, 5 minute cooldown");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.BODY_BAG) + ".tooltip", "Use on a dead body to bag it up and remove it\nSingle use, 1m20s cooldown");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.BLACKOUT) + ".tooltip", "Turn off all lights aboard for 15 to 20 seconds\nUse your instinct [left-alt] to see your targets in the dark\nActivated instantly on purchase, 2 minute cooldown");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.NOTE) + ".tooltip", "Write a message and pin it for others to see\nSneak-use to write a message, then use on a wall or floor to place\nInvisible in hand");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.TRASH_ITEM) + ".tooltip", "Hold out an item and buy this to delete it from your inventory\nWARNING: There are no fail-safes if you delete the wrong item\nBe absolutely sure to hold out the right item before buying!\nBlacklisted Deletions: Key, Bat, Revolver, Master Key");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.VAULT_KEY) + ".tooltip", "Used to open a vault door, one time use!\nOnce used, the vault door will remain open for the rest of the match");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.CLUE) + ".tooltip", "Used as currency for vending machines or to be redeemed (crouch + right-click to redeem).\nFor Killers: Have a stack of 8 clues to redeem for 75 coins.\nFor Civilians: Have a stack of 16 clues to redeem an emergency revolver.\nHave a stack of 8 clues to use on a vending machine for items.");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.MALICE_BOOSTER) + ".tooltip", "Replenishes 60% instinct and cures Poison\nHas an unusual drinking sound\nDon't drink near civilians!");
 
         builder.add("game.win.killers", "The killers reached their kill count, they win!");
         builder.add("game.win.passengers", "All killers were eliminated: the passengers win!");

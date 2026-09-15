@@ -39,7 +39,7 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(1, 20));
         ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(2, 0));
-        ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 25));
+        ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
     }
 
     int JAMMED_DOOR_TIME = getInTicks(0, 40);
@@ -85,6 +85,7 @@ public interface GameConstants {
             }
         });
         entries.add(new ShopEntry(new ItemStack(WatheItems.NOTE, 4), 10, ShopEntry.Type.TOOL));
+        entries.add(new ShopEntry(new ItemStack(WatheItems.MALICE_BOOSTER, 1), 60, ShopEntry.Type.TOOL));
         entries.addLast(new ShopEntry(WatheItems.TRASH_ITEM.getDefaultStack(), 0, ShopEntry.Type.TOOL) {
             @Override
             public boolean onBuy(@NotNull PlayerEntity player) {

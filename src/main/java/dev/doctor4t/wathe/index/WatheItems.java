@@ -47,6 +47,7 @@ public @SuppressWarnings("unchecked") interface WatheItems {
     Item NOTE = registrar.create("note", new NoteItem(new Item.Settings().maxCount(4)), EQUIPMENT_GROUP);
     Item TRASH_ITEM = registrar.create("trash_item", new Item(new Item.Settings().maxCount(1)));
     Item CLUE = registrar.create("clue", new ClueItem(new Item.Settings().maxCount(16)), EQUIPMENT_GROUP);
+    Item MALICE_BOOSTER = registrar.create("malice_booster", new MaliceBoosterItem(new Item.Settings().maxCount(1).food(FoodComponents.HONEY_BOTTLE)), EQUIPMENT_GROUP);
 
     static void initialize() {
         registrar.registerEntries();
