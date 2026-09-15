@@ -9,3 +9,5 @@ Other modified mods for the modpack:
 https://github.com/RazPerries/ModifiedNoellesRoles
 
 https://github.com/RazPerries/ModifiedStarryExpress
+
+https://github.com/RazPerries/ModifiedKinsWathe
