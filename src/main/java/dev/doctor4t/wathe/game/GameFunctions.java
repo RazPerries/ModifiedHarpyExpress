@@ -346,7 +346,7 @@ public class GameFunctions {
     }
 
     public static boolean shouldDropOnDeath(@NotNull ItemStack stack, PlayerEntity victim) {
-        return !stack.isEmpty() && (stack.isOf(WatheItems.REVOLVER) || ShouldDropOnDeath.EVENT.invoker().shouldDrop(stack, victim));
+        return !stack.isEmpty() && ((stack.isOf(WatheItems.REVOLVER) || (stack.isOf(WatheItems.VAULT_KEY))) || ShouldDropOnDeath.EVENT.invoker().shouldDrop(stack, victim));
     }
 
     public static boolean isPlayerAliveAndSurvival(PlayerEntity player) {

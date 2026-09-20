@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "wathe:block/vending_machine" },
+    "facing=south": { "model": "wathe:block/vending_machine", "y": 180 },
+    "facing=west":  { "model": "wathe:block/vending_machine", "y": 270 },
+    "facing=east":  { "model": "wathe:block/vending_machine", "y": 90 }
+  }
+}

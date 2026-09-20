@@ -148,7 +148,8 @@ public class WatheClient implements ClientModInitializer {
                 WatheBlocks.SECURITY_ITEM_HOLDER,
                 WatheBlocks.LIGHT_BARRIER,
                 WatheBlocks.HORN,
-                WatheBlocks.ROUND_CONFIRMER
+                WatheBlocks.ROUND_CONFIRMER,
+                WatheBlocks.VENDING_MACHINE
         );
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderLayer.getTranslucent(),
                 WatheBlocks.RHOMBUS_GLASS,
@@ -360,6 +361,10 @@ public class WatheClient implements ClientModInitializer {
 
     public static boolean isPlayerAliveAndInSurvival() {
         return GameFunctions.isPlayerAliveAndSurvival(MinecraftClient.getInstance().player);
+    }
+
+    public static boolean isPlayerCreative() {
+        return MinecraftClient.getInstance().player.isCreative();
     }
 
     public static boolean isPlayerSpectatingOrCreative() {

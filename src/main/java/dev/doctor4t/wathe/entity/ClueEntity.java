@@ -1,5 +1,6 @@
 package dev.doctor4t.wathe.entity;
 
+import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.entity.Entity;
@@ -25,7 +26,7 @@ public class ClueEntity extends Entity {
     public final int seed;
 
     public int minCooldown = 40;
-    public int maxCooldown = 50;
+    public int maxCooldown = 60;
 
     public int cooldownTicks = 0;
     public int selectedCooldown = -1;
@@ -49,9 +50,11 @@ public class ClueEntity extends Entity {
                 }
         }
 
-        Supplier<Float> randomGiver = () -> (random.nextFloat() - .5f) * .2f;
-        if (random.nextFloat() < .1f) {
-            this.getWorld().addParticle(ParticleTypes.END_ROD, this.getX() + randomGiver.get(), this.getY() + .2f + randomGiver.get() + this.getHeight() / 2f, this.getZ() + randomGiver.get(), 0, 0, 0);
+        if (WatheClient.isPlayerCreative()) {
+            Supplier<Float> randomGiver = () -> (random.nextFloat() - .5f) * .2f;
+            if (random.nextFloat() < .1f) {
+                this.getWorld().addParticle(ParticleTypes.END_ROD, this.getX() + randomGiver.get(), this.getY() + .2f + randomGiver.get() + this.getHeight() / 2f, this.getZ() + randomGiver.get(), 0, 0, 0);
+            }
         }
     }
 
@@ -92,6 +95,11 @@ public class ClueEntity extends Entity {
 
     public void setCooldownCheck(boolean check) {
         this.dataTracker.set(ON_COOLDOWN, check);
+    }
+
+    public void forceCooldownTimer(int min, int max) {
+        this.cooldownTicks = GameConstants.getInTicks(0, random.nextBetween(min, max));
+        this.setCooldownCheck(true);
     }
 
     @Override

@@ -3,6 +3,7 @@ package dev.doctor4t.wathe.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.tag.WatheItemTags;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
@@ -28,6 +29,13 @@ public abstract class ItemEntityMixin {
     @WrapMethod(method = "onPlayerCollision")
     public void wathe$preventGunPickup(PlayerEntity player, Operation<Void> original) {
         if (player.isCreative() || !this.getStack().isIn(WatheItemTags.GUNS) || (GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player) && !player.equals(this.getOwner()) && !player.getInventory().contains(itemStack -> itemStack.isIn(WatheItemTags.GUNS)))) {
+            original.call(player);
+        }
+    }
+
+    @WrapMethod(method = "onPlayerCollision")
+    public void wathe$preventVaultKeyPickup(PlayerEntity player, Operation<Void> original) {
+        if (player.isCreative() || !this.getStack().isOf(WatheItems.VAULT_KEY) || (GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player) && !player.equals(this.getOwner()) && !player.getInventory().contains(itemStack -> itemStack.isOf(WatheItems.VAULT_KEY)))) {
             original.call(player);
         }
     }

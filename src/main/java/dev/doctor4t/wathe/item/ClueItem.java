@@ -33,11 +33,6 @@ public class ClueItem extends Item implements AdventureUsable {
                     playerShopComponent.addToBalance(75);
                     user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(8, user);
                 }
-            } else if (gameWorldComponent.isInnocent(user)) {
-                if (user.getStackInHand(Hand.MAIN_HAND).isOf(WatheItems.CLUE) && user.getStackInHand(Hand.MAIN_HAND).getCount() >= 16) {
-                    user.giveItemStack(WatheItems.EMERGENCY_REVOLVER.getDefaultStack());
-                    user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(16, user);
-                }
             }
         }
         return TypedActionResult.pass(user.getStackInHand(hand));

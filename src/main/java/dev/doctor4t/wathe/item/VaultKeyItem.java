@@ -2,6 +2,7 @@ package dev.doctor4t.wathe.item;
 
 import dev.doctor4t.wathe.block.VaultDoorBlock;
 import dev.doctor4t.wathe.block_entity.SmallDoorBlockEntity;
+import dev.doctor4t.wathe.block_entity.VendingMachineBlockEntity;
 import dev.doctor4t.wathe.util.AdventureUsable;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.enums.DoubleBlockHalf;
@@ -45,13 +46,34 @@ public class VaultKeyItem extends Item implements AdventureUsable {
                     if (player.isCreative() && player.isSneaking()) {
                         String roomName = lines.getFirst().getString();
                         entity.setKeyName(roomName);
+                        player.sendMessage(Text.literal("Vault Key Lore set to Vault Door."), true);
                         return ActionResult.SUCCESS;
                     }
                 }
             }
-
             return ActionResult.PASS;
         }
+
+        if (world.getBlockEntity(pos) instanceof VendingMachineBlockEntity vendingMachineBlockEntity) {
+            ItemStack mainHandStack = player.getMainHandStack();
+            LoreComponent loreComponent = mainHandStack.get(DataComponentTypes.LORE);
+            if (loreComponent != null) {
+                List<Text> lines = loreComponent.lines();
+                if (lines == null || lines.isEmpty()) {
+                    return ActionResult.PASS;
+                }
+                // Sneaking creative player with key sets the door to require a key with the same name
+                if (player.isCreative() && player.isSneaking()) {
+                    String roomName = lines.getFirst().getString();
+                    vendingMachineBlockEntity.setVaultKeyName(roomName);
+                    vendingMachineBlockEntity.setHasVaultKey(true);
+                    player.sendMessage(Text.literal("Vault Key Lore set to Vending Machine."), true);
+                    return ActionResult.SUCCESS;
+                }
+            }
+            return ActionResult.PASS;
+        }
+
         return super.useOnBlock(context);
     }
 }

@@ -45,6 +45,7 @@ public class KeyItem extends Item implements AdventureUsable {
                     if (player.isCreative() && player.isSneaking()) {
                         String roomName = lines.getFirst().getString();
                         entity.setKeyName(roomName);
+                        player.sendMessage(Text.literal("Key Lore set to Door."), true);
                         return ActionResult.SUCCESS;
                     }
                 }

@@ -17,14 +17,31 @@ public class GiveRoomKeyCommand {
                 CommandManager.literal("wathe:giveRoomKey")
                         .requires(source -> source.hasPermissionLevel(2))
                         .then(
+                                CommandManager.literal("default")
+                                .then(
                                 CommandManager.argument("roomName", StringArgumentType.string())
                                         .executes(context -> giveRoomKey(context.getSource(), StringArgumentType.getString(context, "roomName")))
+                                )
+                        )
+                        .then(
+                                CommandManager.literal("vault")
+                                        .then(
+                                                CommandManager.argument("roomName", StringArgumentType.string())
+                                                        .executes(context -> giveVaultKey(context.getSource(), StringArgumentType.getString(context, "roomName")))
+                                        )
                         )
         );
     }
 
     private static int giveRoomKey(ServerCommandSource source, String roomName) {
         ItemStack itemStack = new ItemStack(WatheItems.KEY);
+        itemStack.apply(DataComponentTypes.LORE, LoreComponent.DEFAULT, component -> new LoreComponent(Text.literal(roomName).getWithStyle(Style.EMPTY.withItalic(false).withColor(0xFF8C00))));
+        if (source.getPlayer() != null) source.getPlayer().giveItemStack(itemStack);
+        return 1;
+    }
+
+    private static int giveVaultKey(ServerCommandSource source, String roomName) {
+        ItemStack itemStack = new ItemStack(WatheItems.VAULT_KEY);
         itemStack.apply(DataComponentTypes.LORE, LoreComponent.DEFAULT, component -> new LoreComponent(Text.literal(roomName).getWithStyle(Style.EMPTY.withItalic(false).withColor(0xFF8C00))));
         if (source.getPlayer() != null) source.getPlayer().giveItemStack(itemStack);
         return 1;

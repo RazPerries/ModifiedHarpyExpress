@@ -142,9 +142,13 @@ public class SmallDoorBlock extends DoorPartBlock {
         BlockPos lowerPos = state.get(HALF) == DoubleBlockHalf.LOWER ? pos : pos.down();
         if (world.getBlockEntity(lowerPos) instanceof SmallDoorBlockEntity entity) {
             if (entity.isBlasted()) {
+                if (player.isCreative() && player.isSneaking() && player.getMainHandStack().isEmpty()) {
+                    entity.setBlasted(false);
+                    player.sendMessage(Text.literal("Unblasted door."), true);
+                    return open(state, world, entity, lowerPos);
+                }
                 return ActionResult.PASS;
             }
-
             if (player.isCreative() || AllowPlayerOpenLockedDoor.EVENT.invoker().allowOpen(player)) {
                 return open(state, world, entity, lowerPos);
             } else {

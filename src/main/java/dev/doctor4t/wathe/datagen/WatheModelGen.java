@@ -344,6 +344,7 @@ public class WatheModelGen extends FabricModelProvider {
         generator.registerBuiltinWithParticle(WatheBlocks.LIGHT_BARRIER, WatheBlocks.LIGHT_BARRIER.asItem());
         generator.registerItemModel(WatheBlocks.LIGHT_BARRIER.asItem());
         generator.registerItemModel(WatheBlocks.ROUND_CONFIRMER.asItem());
+        generator.registerItemModel(WatheBlocks.VENDING_MACHINE.asItem());
         generator.registerNorthDefaultHorizontalRotation(WatheBlocks.HORN);
         generator.registerItemModel(WatheBlocks.CHIMNEY.asItem());
     }
