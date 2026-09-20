@@ -8,7 +8,7 @@ import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
 
 public class VendingMachineBlockEntity extends BlockEntity {
-    public boolean hasVaultKey = true;;
+    public boolean hasVaultKey = true;
     public String vaultKeyName = "";
 
     public VendingMachineBlockEntity(BlockPos pos, BlockState state) {

@@ -89,7 +89,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     public void clientTick() {
         if (!GameWorldComponent.KEY.get(this.player.getWorld()).isRunning() || !WatheClient.isPlayerAliveAndInSurvival())
             return;
-        if (!this.tasks.isEmpty()) this.setMood(this.mood - this.tasks.size() * GameConstants.MOOD_DRAIN);
+        if (!this.tasks.isEmpty()) this.setMood(this.mood - this.tasks.size() * getMoodDrain());
 
         if (this.isLowerThanMid()) {
             // imagine random items for players
@@ -121,7 +121,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     public void serverTick() {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
         if (!gameWorldComponent.isRunning() || !GameFunctions.isPlayerAliveAndSurvival(this.player)) return;
-        if (!this.tasks.isEmpty()) this.setMood(this.mood - this.tasks.size() * GameConstants.MOOD_DRAIN);
+        if (!this.tasks.isEmpty()) this.setMood(this.mood - this.tasks.size() * getMoodDrain());
         boolean shouldSync = false;
         this.nextTaskTimer--;
         if (this.nextTaskTimer <= 0) {
@@ -140,7 +140,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
             task.tick(this.player);
             if (task.isFulfilled(this.player)) {
                 removals.add(task.getType());
-                this.setMood(this.mood + GameConstants.MOOD_GAIN);
+                this.setMood(this.mood + getMoodGain());
 
                 PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(this.player);
                 instinctComponent.setInstinctCharge(instinctComponent.getCharge() + instinctComponent.TASK_INSTINCT_REGEN);
@@ -201,6 +201,14 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
             this.mood = 1;
         }
         this.sync();
+    }
+
+    public float getMoodDrain() {
+        return GameConstants.MOOD_DRAIN;
+    }
+
+    public float getMoodGain() {
+        return GameConstants.MOOD_GAIN;
     }
 
     public void eatFood() {
