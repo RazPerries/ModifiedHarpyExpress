@@ -28,6 +28,7 @@ public class WatheItemTooltips {
             addCooldownText(WatheItems.CROWBAR, tooltipList, itemStack);
             addCooldownText(WatheItems.BODY_BAG, tooltipList, itemStack);
             addCooldownText(WatheItems.PSYCHO_MODE, tooltipList, itemStack);
+            addCooldownText(WatheItems.GUN_PSYCHO_MODE, tooltipList, itemStack);
             addCooldownText(WatheItems.BLACKOUT, tooltipList, itemStack);
             addCooldownText(WatheItems.EMERGENCY_REVOLVER, tooltipList, itemStack);
             addCooldownText(WatheItems.CEREMONIAL_DAGGER, tooltipList, itemStack);
@@ -38,6 +39,8 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.DERRINGER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.GRENADE, itemStack, tooltipList);
             addTooltipForItem(WatheItems.PSYCHO_MODE, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.BAT, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.GUN_PSYCHO_MODE, itemStack, tooltipList);
             addTooltipForItem(WatheItems.POISON_VIAL, itemStack, tooltipList);
             addTooltipForItem(WatheItems.SCORPION, itemStack, tooltipList);
             addTooltipForItem(WatheItems.FIRECRACKER, itemStack, tooltipList);

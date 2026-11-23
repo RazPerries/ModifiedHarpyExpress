@@ -46,7 +46,7 @@ public class MinecraftClientMixin {
     private void wathe$invalid(@NotNull PlayerInventory instance, int value, Operation<Void> original) {
         int oldSlot = instance.selectedSlot;
         PlayerPsychoComponent component = PlayerPsychoComponent.KEY.get(instance.player);
-        if (component.getPsychoTicks() > 0 &&
+        if (component.getPsychoTicks() > 0 && !component.isGunPsycho &&
                 (instance.getStack(oldSlot).isOf(WatheItems.BAT)) &&
                 (!instance.getStack(value).isOf(WatheItems.BAT))
         ) return;

@@ -19,7 +19,7 @@ public class ServerPlayNetworkHandlerMixin {
     @WrapMethod(method = "onUpdateSelectedSlot")
     private void wathe$invalid(UpdateSelectedSlotC2SPacket packet, @NotNull Operation<Void> original) {
         PlayerPsychoComponent component = PlayerPsychoComponent.KEY.get(this.player);
-        if (component.getPsychoTicks() > 0 && !this.player.getInventory().getStack(packet.getSelectedSlot()).isOf(WatheItems.BAT))
+        if (component.getPsychoTicks() > 0 && !component.isGunPsycho && !this.player.getInventory().getStack(packet.getSelectedSlot()).isOf(WatheItems.BAT))
             return;
         original.call(packet);
     }

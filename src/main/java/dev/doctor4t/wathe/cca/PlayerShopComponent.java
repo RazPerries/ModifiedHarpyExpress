@@ -89,7 +89,14 @@ public class PlayerShopComponent implements AutoSyncedComponent, ServerTickingCo
 
     public static boolean usePsychoMode(@NotNull PlayerEntity player) {
         player.getItemCooldownManager().set(WatheItems.PSYCHO_MODE, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.PSYCHO_MODE, 0));
+        player.getItemCooldownManager().set(WatheItems.GUN_PSYCHO_MODE, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.GUN_PSYCHO_MODE, 0));
         return PlayerPsychoComponent.KEY.get(player).startPsycho();
+    }
+
+    public static boolean useGunPsychoMode(@NotNull PlayerEntity player) {
+        player.getItemCooldownManager().set(WatheItems.GUN_PSYCHO_MODE, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.GUN_PSYCHO_MODE, 0));
+        player.getItemCooldownManager().set(WatheItems.PSYCHO_MODE, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.PSYCHO_MODE, 0));
+        return PlayerPsychoComponent.KEY.get(player).startGunPsycho();
     }
 
     public static boolean useTrash(@NotNull PlayerEntity player) {

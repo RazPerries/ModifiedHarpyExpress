@@ -85,7 +85,11 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
 
     public float getMAX_CHARGE() {return this.MAX_CHARGE;}
 
-    public float getHOLD_DRAIN_PER_SECOND() {return this.HOLD_DRAIN_PER_SECOND;}
+    public float getHOLD_DRAIN_PER_SECOND() {
+        if (PlayerPsychoComponent.KEY.get(player).psychoTicks > 0 && PlayerPsychoComponent.KEY.get(player).isGunPsycho) {
+            return this.HOLD_DRAIN_PER_SECOND * 0.5f;
+        }
+        return this.HOLD_DRAIN_PER_SECOND;}
 
     public float getRECHARGE_PER_SECOND() {return this.RECHARGE_PER_SECOND;}
 

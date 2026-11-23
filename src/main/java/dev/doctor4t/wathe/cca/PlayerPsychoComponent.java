@@ -21,6 +21,7 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     public static final ComponentKey<PlayerPsychoComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("psycho"), PlayerPsychoComponent.class);
     private final PlayerEntity player;
     public int psychoTicks = 0;
+    public boolean isGunPsycho = false;
 
     public PlayerPsychoComponent(PlayerEntity player) {
         this.player = player;
@@ -32,6 +33,7 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
 
     public void reset() {
         this.stopPsycho();
+        this.isGunPsycho = false;
         this.sync();
     }
 
@@ -39,12 +41,14 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     public void clientTick() {
         if (this.psychoTicks <= 0) return;
         this.psychoTicks--;
-        if (this.player.getMainHandStack().isOf(WatheItems.BAT)) return;
-        if (GameFunctions.isPlayerAliveAndSurvival(player)) {
-            for (int i = 0; i < 9; i++) {
-                if (!this.player.getInventory().getStack(i).isOf(WatheItems.BAT)) continue;
-                this.player.getInventory().selectedSlot = i;
-                break;
+        if (!this.isGunPsycho) {
+            if (this.player.getMainHandStack().isOf(WatheItems.BAT)) return;
+            if (GameFunctions.isPlayerAliveAndSurvival(player)) {
+                for (int i = 0; i < 9; i++) {
+                    if (!this.player.getInventory().getStack(i).isOf(WatheItems.BAT)) continue;
+                    this.player.getInventory().selectedSlot = i;
+                    break;
+                }
             }
         }
     }
@@ -62,6 +66,7 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     }
 
     public boolean startPsycho() {
+        this.isGunPsycho = false;
         if (ShopEntry.insertStackInFreeSlot(this.player, new ItemStack(WatheItems.BAT))) {
             this.setPsychoTicks(GameConstants.PSYCHO_TIMER);
             PlayerArmorComponent.KEY.get(player).giveArmorTicks(GameConstants.PSYCHO_TIMER);
@@ -73,11 +78,31 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
         return false;
     }
 
+    public boolean startGunPsycho() {
+        this.isGunPsycho = true;
+        if (ShopEntry.insertStackInFreeSlot(this.player, new ItemStack(WatheItems.DERRINGER))) {
+            this.player.getInventory().selectedSlot = this.player.getInventory().getSlotWithStack(WatheItems.DERRINGER.getDefaultStack());
+            this.setPsychoTicks(GameConstants.PSYCHO_TIMER);
+            this.player.removeStatusEffect(StatusEffects.INVISIBILITY);
+            GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
+            gameWorldComponent.setPsychosActive(gameWorldComponent.getPsychosActive() + 1);
+            player.getItemCooldownManager().set(WatheItems.KNIFE, 0);
+            player.getItemCooldownManager().set(WatheItems.CEREMONIAL_DAGGER, 0);
+            return true;
+        }
+        return false;
+    }
+
     public void stopPsycho() {
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
         gameWorldComponent.setPsychosActive(gameWorldComponent.getPsychosActive() - 1);
         this.psychoTicks = 0;
-        this.player.getInventory().remove(itemStack -> itemStack.isOf(WatheItems.BAT), Integer.MAX_VALUE, this.player.playerScreenHandler.getCraftingInput());
+        if (this.isGunPsycho) {
+            this.player.getInventory().remove(itemStack -> itemStack.isOf(WatheItems.DERRINGER), Integer.MAX_VALUE, this.player.playerScreenHandler.getCraftingInput());
+            this.isGunPsycho = false;
+        } else {
+            this.player.getInventory().remove(itemStack -> itemStack.isOf(WatheItems.BAT), Integer.MAX_VALUE, this.player.playerScreenHandler.getCraftingInput());
+        }
     }
 
 
@@ -93,10 +118,12 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         tag.putInt("psychoTicks", this.psychoTicks);
+        tag.putBoolean("isGunPsycho", this.isGunPsycho);
     }
 
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.psychoTicks = tag.contains("psychoTicks") ? tag.getInt("psychoTicks") : 0;
+        this.isGunPsycho = tag.contains("isGunPsycho") && tag.getBoolean("isGunPsycho");
     }
 }

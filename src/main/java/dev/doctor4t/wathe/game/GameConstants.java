@@ -38,6 +38,7 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.CROWBAR, getInTicks(0, 10));
         ITEM_COOLDOWNS.put(WatheItems.BODY_BAG, getInTicks(1, 20));
         ITEM_COOLDOWNS.put(WatheItems.PSYCHO_MODE, getInTicks(2, 0));
+        ITEM_COOLDOWNS.put(WatheItems.GUN_PSYCHO_MODE, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
     }
@@ -70,6 +71,12 @@ public interface GameConstants {
             @Override
             public boolean onBuy(@NotNull PlayerEntity player) {
                 return PlayerShopComponent.usePsychoMode(player);
+            }
+        });
+        entries.add(new ShopEntry(WatheItems.GUN_PSYCHO_MODE.getDefaultStack(), 400, ShopEntry.Type.WEAPON) {
+            @Override
+            public boolean onBuy(@NotNull PlayerEntity player) {
+                return PlayerShopComponent.useGunPsychoMode(player);
             }
         });
         entries.add(new ShopEntry(WatheItems.POISON_VIAL.getDefaultStack(), 60, ShopEntry.Type.POISON));

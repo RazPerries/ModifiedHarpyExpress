@@ -22,7 +22,7 @@ public class PlayerInventoryMixin {
         int oldSlot = this.player.getInventory().selectedSlot;
         original.call(scrollAmount);
         PlayerPsychoComponent component = PlayerPsychoComponent.KEY.get(this.player);
-        if (component.getPsychoTicks() > 0 &&
+        if (component.getPsychoTicks() > 0 && !component.isGunPsycho &&
                 (this.player.getInventory().getStack(oldSlot).isOf(WatheItems.BAT)) &&
                 (!this.player.getInventory().getStack(this.player.getInventory().selectedSlot).isOf(WatheItems.BAT))
         ) this.player.getInventory().selectedSlot = oldSlot;
