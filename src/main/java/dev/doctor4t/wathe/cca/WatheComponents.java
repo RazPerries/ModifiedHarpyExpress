@@ -31,6 +31,7 @@ public class WatheComponents implements WorldComponentInitializer, EntityCompone
         registry.beginRegistration(PlayerEntity.class, PlayerNoteComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerNoteComponent::new);
         registry.beginRegistration(PlayerEntity.class, PlayerInstinctComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerInstinctComponent::new);
         registry.beginRegistration(PlayerEntity.class, PlayerStaminaComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerStaminaComponent::new);
+        registry.beginRegistration(PlayerEntity.class, PlayerArmorComponent.KEY).respawnStrategy(RespawnCopyStrategy.NEVER_COPY).end(PlayerArmorComponent::new);
     }
 
     @Override

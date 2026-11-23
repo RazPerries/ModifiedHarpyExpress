@@ -21,7 +21,6 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     public static final ComponentKey<PlayerPsychoComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("psycho"), PlayerPsychoComponent.class);
     private final PlayerEntity player;
     public int psychoTicks = 0;
-    public int armour = 1;
 
     public PlayerPsychoComponent(PlayerEntity player) {
         this.player = player;
@@ -65,7 +64,7 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     public boolean startPsycho() {
         if (ShopEntry.insertStackInFreeSlot(this.player, new ItemStack(WatheItems.BAT))) {
             this.setPsychoTicks(GameConstants.PSYCHO_TIMER);
-            this.setArmour(GameConstants.PSYCHO_MODE_ARMOUR);
+            PlayerArmorComponent.KEY.get(player).giveArmorTicks(GameConstants.PSYCHO_TIMER);
             this.player.removeStatusEffect(StatusEffects.INVISIBILITY);
             GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(this.player.getWorld());
             gameWorldComponent.setPsychosActive(gameWorldComponent.getPsychosActive() + 1);
@@ -81,14 +80,6 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
         this.player.getInventory().remove(itemStack -> itemStack.isOf(WatheItems.BAT), Integer.MAX_VALUE, this.player.playerScreenHandler.getCraftingInput());
     }
 
-    public int getArmour() {
-        return this.armour;
-    }
-
-    public void setArmour(int armour) {
-        this.armour = armour;
-        this.sync();
-    }
 
     public int getPsychoTicks() {
         return this.psychoTicks;
@@ -102,12 +93,10 @@ public class PlayerPsychoComponent implements AutoSyncedComponent, ServerTicking
     @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         tag.putInt("psychoTicks", this.psychoTicks);
-        tag.putInt("armour", this.armour);
     }
 
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.psychoTicks = tag.contains("psychoTicks") ? tag.getInt("psychoTicks") : 0;
-        this.armour = tag.contains("armour") ? tag.getInt("armour") : 1;
     }
 }

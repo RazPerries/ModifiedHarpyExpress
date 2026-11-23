@@ -4,6 +4,7 @@ import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheGameModes;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerArmorComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.cca.PlayerPsychoComponent;
 import dev.doctor4t.wathe.client.WatheClient;
@@ -186,12 +187,12 @@ public class MoodRenderer {
             random.setSeed(tick);
             float alpha = (12 - i) / 12f;
             context.getMatrices().push();
-            float moodScale = 0.2f + (GameConstants.PSYCHO_MODE_ARMOUR - component.armour) * 0.8f;
+            float moodScale = 0.2f + (GameConstants.PSYCHO_MODE_ARMOUR - Math.clamp(PlayerArmorComponent.KEY.get(player).getArmorTicks(), 0, 1)) * 0.8f;
             float eyeScale = 0.8f;
             context.getMatrices().translate(
                     (random.nextFloat() - random.nextFloat()) * moodScale * i,
                     (random.nextFloat() - random.nextFloat()) * moodScale * i, -i * 3);
-            context.drawSprite(5, 6, 0, 14, 17, context.guiAtlasManager.getSprite(component.armour == GameConstants.PSYCHO_MODE_ARMOUR ? MOOD_PSYCHO : MOOD_PSYCHO_HIT), 1f, 1f, 1f, alpha);
+            context.drawSprite(5, 6, 0, 14, 17, context.guiAtlasManager.getSprite(Math.clamp(PlayerArmorComponent.KEY.get(player).getArmorTicks(), 0, 1) == GameConstants.PSYCHO_MODE_ARMOUR ? MOOD_PSYCHO : MOOD_PSYCHO_HIT), 1f, 1f, 1f, alpha);
             context.getMatrices().translate(
                     (random.nextFloat() - random.nextFloat()) * eyeScale * i,
                     (random.nextFloat() - random.nextFloat()) * eyeScale * i, 1);

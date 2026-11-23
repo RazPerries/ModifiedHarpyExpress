@@ -174,6 +174,7 @@ public class GameFunctions {
             PlayerShopComponent.KEY.get(serverPlayerEntity).reset();
             PlayerInstinctComponent.KEY.get(serverPlayerEntity).reset();
             PlayerStaminaComponent.KEY.get(serverPlayerEntity).reset();
+            PlayerArmorComponent.KEY.get(serverPlayerEntity).reset();
             TrainVoicePlugin.resetPlayer(serverPlayerEntity.getUuid());
 
             // remove item cooldowns
@@ -242,6 +243,7 @@ public class GameFunctions {
         PlayerNoteComponent.KEY.get(player).reset();
         PlayerInstinctComponent.KEY.get(player).reset();
         PlayerStaminaComponent.KEY.get(player).reset();
+        PlayerArmorComponent.KEY.get(player).reset();
         TrainVoicePlugin.resetPlayer(player.getUuid());
 
         player.changeGameMode(net.minecraft.world.GameMode.ADVENTURE);
@@ -262,17 +264,18 @@ public class GameFunctions {
 
     public static void killPlayer(PlayerEntity victim, boolean spawnBody, @Nullable PlayerEntity killer, Identifier deathReason) {
         PlayerPsychoComponent component = PlayerPsychoComponent.KEY.get(victim);
+        PlayerArmorComponent armorComponent = PlayerArmorComponent.KEY.get(victim);
 
         if (!AllowPlayerDeath.EVENT.invoker().allowDeath(victim, killer, deathReason)) return;
+        if ((armorComponent.hasArmorVest || armorComponent.getArmorTicks() > 0)
+                && (deathReason.equals(GameConstants.DeathReasons.KNIFE) || deathReason.equals(GameConstants.DeathReasons.GUN)
+                || deathReason.equals(GameConstants.DeathReasons.BAT) || deathReason.equals(GameConstants.DeathReasons.GRENADE))) {
+            armorComponent.protectPlayer();
+            victim.playSoundToPlayer(WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 4F, 1F);
+            return;
+        }
         if (component.getPsychoTicks() > 0) {
-            if (component.getArmour() > 0) {
-                component.setArmour(component.getArmour() - 1);
-                component.sync();
-                victim.playSoundToPlayer(WatheSounds.ITEM_PSYCHO_ARMOUR, SoundCategory.MASTER, 5F, 1F);
-                return;
-            } else {
-                component.stopPsycho();
-            }
+            component.stopPsycho();
         }
 
         if (victim instanceof ServerPlayerEntity serverPlayerEntity && isPlayerAliveAndSurvival(serverPlayerEntity)) {

@@ -54,7 +54,8 @@
 			"wathe:rolecounter",
 			"wathe:note",
 			"wathe:instinct",
-			"wathe:stamina"
+			"wathe:stamina",
+			"wathe:armor"
 		],
 		"loom:injected_interfaces": {
 			"net/minecraft/class_5483/class_5496" : ["dev/doctor4t/wathe/util/BlockSettingsAdditions"]

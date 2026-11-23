@@ -115,6 +115,7 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add(TextUtils.getItemTranslationKey(WatheItems.VAULT_KEY) + ".tooltip", "Use on a vault door to open it. One time use!\nOnce used, the vault door will remain open for the rest of the match\nNo CD | Single-Use | Visible (Innocent Item)");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.CLUE) + ".tooltip", "Currency for Vending Machines. Using 4 clues will give you a random civilian item\nFor Innocents: using 12 clues will give you a vault key if it hasn't been taken\nUsing 16 clues will instead give you an emergency revolver\nFor Evils: A stack of 8 clues can be redeemed for 75 coins (shift + right-click to redeem)");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.MALICE_BOOSTER) + ".tooltip", "Drink to regain 60% instinct and cure Poison\nHas an unusual drinking sound. Don't drink near civilians!\nNo CD | Consumable | Visible (Evil Item)");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.ARMOR_VEST) + ".tooltip", "Use to apply a layer of protect to yourself\nProtects against one instance of bullet/knife attack\nNo CD | Single-Use | Visible (Vault Item)");
 
         builder.add("game.win.killers", "The killers reached their kill count, they win!");
         builder.add("game.win.passengers", "All killers were eliminated: the passengers win!");

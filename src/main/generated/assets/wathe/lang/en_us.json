@@ -318,6 +318,8 @@
   "item.wathe.revolver.tooltip": "Point + Use at a player to shoot them\nShooting an innocent as an innocent will cause you to die of guilt\nKillers cannot obtain the standard revolver, but can get other revolvers that will look like this revolver\n10s CD | Unlimited | Visible",
   "item.wathe.emergency_revolver": "Emergency Revolver",
   "item.wathe.emergency_revolver.tooltip": "Point + Use at a player to shoot them\nRevolver Variant: Single-Use Revolver. Looks identical to the standard revolver\nObtainable through Killer Shop and Innocent Clue Exchange\n10s CD | Single-Use | Visible",
+  "item.wathe.armor_vest": "Armor Vest",
+  "item.wathe.armor_vest.tooltip": "Use to protect yourself from one instance of a physical attack\nMultiple instances of armor DO NOT STACK (EX: Vest + Psycho)\nEvils are allowed to pick up this item\nNo CD | Single-Use | Visible (Vault Item)",
   "item.wathe.malice_booster": "Malice Booster",
   "item.wathe.malice_booster.tooltip": "Drink to regain 60% instinct and cure Poison\nHas an unusual drinking sound. Don't drink near civilians!\nNo CD | Consumable | Visible (Evil Item)",
   "item.wathe.scorpion": "Scorpion",
