@@ -19,7 +19,7 @@ public class HeldItemFeatureRendererMixin {
     public ItemStack wathe$hideNoteAndRenderPsychosisItems(LivingEntity instance, Operation<ItemStack> original) {
         ItemStack ret = original.call(instance);
 
-        if (ret.isOf(WatheItems.NOTE)) {
+        if (ret.isOf(WatheItems.NOTE) || ret.isOf(WatheItems.POISON_VIAL)) {
             ret = ItemStack.EMPTY;
         }
 

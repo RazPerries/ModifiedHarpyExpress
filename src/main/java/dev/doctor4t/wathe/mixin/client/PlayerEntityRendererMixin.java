@@ -28,7 +28,7 @@ public class PlayerEntityRendererMixin {
     @ModifyExpressionValue(method = "getArmPose", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/AbstractClientPlayerEntity;getStackInHand(Lnet/minecraft/util/Hand;)Lnet/minecraft/item/ItemStack;"))
     private static ItemStack wathe$changeNoteAndPsychosisItemsArmPos(ItemStack original, AbstractClientPlayerEntity player, Hand hand) {
         if (hand.equals(Hand.MAIN_HAND)) {
-            if (original.isOf(WatheItems.NOTE)) {
+            if (original.isOf(WatheItems.NOTE) || original.isOf(WatheItems.POISON_VIAL)) {
                 return ItemStack.EMPTY;
             }
 
