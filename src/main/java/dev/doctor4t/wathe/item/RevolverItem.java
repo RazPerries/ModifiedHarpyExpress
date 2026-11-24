@@ -1,10 +1,14 @@
 package dev.doctor4t.wathe.item;
 
 import dev.doctor4t.wathe.Wathe;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.client.particle.HandParticle;
 import dev.doctor4t.wathe.client.render.WatheRenderLayers;
+import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.index.WatheSounds;
 import dev.doctor4t.wathe.util.GunShootPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.entity.Entity;
@@ -12,6 +16,8 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.text.Text;
+import net.minecraft.util.Colors;
 import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.hit.EntityHitResult;
@@ -27,6 +33,15 @@ public class RevolverItem extends Item {
     @Override
     public TypedActionResult<ItemStack> use(@NotNull World world, @NotNull PlayerEntity user, Hand hand) {
         if (world.isClient) {
+            if (GameWorldComponent.KEY.get(user.getWorld()).isInnocent(user) && PlayerMoodComponent.KEY.get(user).getMood() <= GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
+                int misfire = world.random.nextInt(3);
+                if (misfire == 0) {
+                    user.getItemCooldownManager().set(user.getStackInHand(Hand.MAIN_HAND).getItem(), 15);
+                    user.sendMessage(Text.literal("Huh? Why isn't it working!?").withColor(Colors.LIGHT_GRAY), true);
+                    user.playSound(WatheSounds.ITEM_REVOLVER_CLICK, 1.0f, 1.0f);
+                    return TypedActionResult.pass(user.getStackInHand(hand));
+                }
+            }
             HitResult collision = getGunTarget(user);
             if (collision instanceof EntityHitResult entityHitResult) {
                 Entity target = entityHitResult.getEntity();
