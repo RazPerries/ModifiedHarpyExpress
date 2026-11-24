@@ -33,6 +33,7 @@ public class WatheItemTooltips {
             addCooldownText(WatheItems.EMERGENCY_REVOLVER, tooltipList, itemStack);
             addCooldownText(WatheItems.CEREMONIAL_DAGGER, tooltipList, itemStack);
             addCooldownText(WatheItems.TRASH_ITEM, tooltipList, itemStack);
+            addCooldownText(WatheItems.SHANK, tooltipList, itemStack);
 
             addTooltipForItem(WatheItems.KNIFE, itemStack, tooltipList);
             addTooltipForItem(WatheItems.REVOLVER, itemStack, tooltipList);
@@ -56,6 +57,7 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.CLUE, itemStack, tooltipList);
             addTooltipForItem(WatheItems.MALICE_BOOSTER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.ARMOR_VEST, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.SHANK, itemStack, tooltipList);
         });
     }
 

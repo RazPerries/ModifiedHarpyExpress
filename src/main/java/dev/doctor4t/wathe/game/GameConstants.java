@@ -41,6 +41,7 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.GUN_PSYCHO_MODE, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
+        ITEM_COOLDOWNS.put(WatheItems.SHANK, getInTicks(0, 50));
     }
 
     int JAMMED_DOOR_TIME = getInTicks(0, 40);

@@ -61,6 +61,16 @@ public class CrosshairRenderer {
                 context.drawGuiTexture(KNIFE_BACKGROUND, -5, 5, 10, 7);
                 context.drawGuiTexture(KNIFE_PROGRESS, 10, 7, 0, 0, -5, 5, (int) (f * 10.0f), 7);
             }
+        } else if (mainHandStack.isOf(WatheItems.SHANK)) {
+                ItemCooldownManager manager = player.getItemCooldownManager();
+                if (!manager.isCoolingDown(WatheItems.SHANK) && CeremonialDaggerItem.getKnifeTarget(player) instanceof EntityHitResult) {
+                    target = true;
+                    context.drawGuiTexture(KNIFE_ATTACK, -5, 5, 10, 7);
+                } else {
+                    float f = 1 - manager.getCooldownProgress(WatheItems.SHANK, tickCounter.getTickDelta(true));
+                    context.drawGuiTexture(KNIFE_BACKGROUND, -5, 5, 10, 7);
+                    context.drawGuiTexture(KNIFE_PROGRESS, 10, 7, 0, 0, -5, 5, (int) (f * 10.0f), 7);
+                }
         } else if (mainHandStack.isOf(WatheItems.BAT)) {
             if (player.getAttackCooldownProgress(tickCounter.getTickDelta(true)) >= 1f && client.crosshairTarget instanceof EntityHitResult result && result.getEntity() instanceof PlayerEntity) {
                 target = true;

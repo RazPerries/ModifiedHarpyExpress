@@ -36,7 +36,7 @@ public abstract class LivingEntityMixin extends EntityMixin {
     public void wathe$addKnockbackWithKnife(CallbackInfo ci) {
         if ((Object) this instanceof PlayerEntity player) {
             EntityAttributeModifier v = new EntityAttributeModifier(Wathe.id("knife_knockback_modifier"), .5f, EntityAttributeModifier.Operation.ADD_VALUE);
-            updateAttribute(player.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_KNOCKBACK), v, player.getMainHandStack().isOf(WatheItems.KNIFE));
+            updateAttribute(player.getAttributeInstance(EntityAttributes.GENERIC_ATTACK_KNOCKBACK), v, player.getMainHandStack().isOf(WatheItems.KNIFE) || player.getMainHandStack().isOf(WatheItems.CEREMONIAL_DAGGER));
         }
     }
 

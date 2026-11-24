@@ -301,6 +301,8 @@
   "item.wathe.knife.tooltip": "Hold + Release to stab a player. Can always attack to knock players back (no cooldown)\nHold down until you see the knife stop pulling back or wait ~1.2s (adjust for latency) before releasing\nKnifes have a unique equip and use animation. When held down and on kill, they also make noise\nAfter a kill, cannot be used for 50s\n50s CD | Unlimited | Visible (Evil Item)",
   "item.wathe.ceremonial_dagger": "Ceremonial Dagger",
   "item.wathe.ceremonial_dagger.tooltip": "Hold + Release to stab a player. Can always attack to knock players back (no cooldown)\nKnife Variant: Has shorter cooldown (30s)\n30s CD | Unlimited | Visible (Evil Item)",
+  "item.wathe.shank": "Shank",
+  "item.wathe.shank.tooltip": "Hold + Release to stab a player.\nKnife Variant: Single-use Knife. Cannot knockback\nShanks are usually temporary given or are conditional\n50s CD | Single-Use | Visible (Evil Item)",
   "item.wathe.letter": "Letter",
   "item.wathe.lockpick": "Lockpick",
   "item.wathe.lockpick.tooltip": "Use on any locked door to open it. Has limited uses\nSneak + Use on a door to jam it for 40 seconds (Breaks the lockpick)\nNo CD | 10 Durability | Visible (Evil Item)",

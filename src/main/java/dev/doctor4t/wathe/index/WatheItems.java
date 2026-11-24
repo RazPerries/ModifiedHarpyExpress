@@ -24,6 +24,7 @@ public @SuppressWarnings("unchecked") interface WatheItems {
     Item VAULT_KEY = registrar.create("vault_key", new VaultKeyItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
     Item LOCKPICK = registrar.create("lockpick", new LockpickItem(new Item.Settings().maxCount(1).maxDamage(10)), EQUIPMENT_GROUP);
     Item KNIFE = registrar.create(KnifeItem.ITEM_ID.getPath(), new KnifeItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
+    Item SHANK = registrar.create("shank", new ShankKnifeItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
     Item CEREMONIAL_DAGGER = registrar.create("ceremonial_dagger", new CeremonialDaggerItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);
     Item BAT = registrar.create("bat", new BatItem(new Item.Settings().maxCount(1).attributeModifiers(AxeItem.createAttributeModifiers(ToolMaterials.WOOD, 0.0F, -3.0F))), EQUIPMENT_GROUP);
     Item CROWBAR = registrar.create("crowbar", new CrowbarItem(new Item.Settings().maxCount(1)), EQUIPMENT_GROUP);

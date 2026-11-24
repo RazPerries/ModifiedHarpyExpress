@@ -66,5 +66,4 @@ public class CeremonialDaggerItem extends Item {
     public int getMaxUseTime(ItemStack stack, LivingEntity user) {
         return 100;
     }
-
 }
