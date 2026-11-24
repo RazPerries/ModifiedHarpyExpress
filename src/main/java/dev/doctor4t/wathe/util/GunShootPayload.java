@@ -21,6 +21,7 @@ import net.minecraft.network.codec.PacketCodecs;
 import net.minecraft.network.packet.CustomPayload;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.util.Hand;
 import org.jetbrains.annotations.NotNull;
 
 public record GunShootPayload(int target) implements CustomPayload {
@@ -92,19 +93,28 @@ public record GunShootPayload(int target) implements CustomPayload {
                 GameFunctions.killPlayer(target, true, player, GameConstants.DeathReasons.GUN);
             }
 
-            if (!player.isCreative() && mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
-                Item emergency_revolver = WatheItems.EMERGENCY_REVOLVER;
-                player.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.EMERGENCY_REVOLVER, 0));
-                player.getInventory().remove((s) -> s.isOf(emergency_revolver), 1, player.getInventory());
-            }
-
             player.getWorld().playSound(null, player.getX(), player.getEyeY(), player.getZ(), WatheSounds.ITEM_REVOLVER_SHOOT, SoundCategory.PLAYERS, 5f, 1f + player.getRandom().nextFloat() * .1f - .05f);
 
             for (ServerPlayerEntity tracking : PlayerLookup.tracking(player))
                 ServerPlayNetworking.send(tracking, new ShootMuzzleS2CPayload(player.getUuidAsString()));
             ServerPlayNetworking.send(player, new ShootMuzzleS2CPayload(player.getUuidAsString()));
-            if (!player.isCreative())
-                player.getItemCooldownManager().set(mainHandStack.getItem(), GameConstants.ITEM_COOLDOWNS.getOrDefault(mainHandStack.getItem(), 0));
+
+            if (!player.isCreative()) {
+                if (mainHandStack.isOf(WatheItems.REVOLVER) || mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
+                    if (GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player) && PlayerMoodComponent.KEY.get(player).getMood() <= 0.2) {
+                        player.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.EMERGENCY_REVOLVER, 0) * 2);
+                        player.getItemCooldownManager().set(WatheItems.REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.REVOLVER, 0) * 2);
+                    } else {
+                        player.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.EMERGENCY_REVOLVER, 0));
+                        player.getItemCooldownManager().set(WatheItems.REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.REVOLVER, 0));
+                    }
+                    if (mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
+                        player.getStackInHand(Hand.MAIN_HAND).decrement(1);
+                    }
+                } else {
+                    player.getItemCooldownManager().set(mainHandStack.getItem(), GameConstants.ITEM_COOLDOWNS.getOrDefault(mainHandStack.getItem(), 0));
+                }
+            }
         }
     }
 }
