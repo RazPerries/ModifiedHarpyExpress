@@ -1,6 +1,7 @@
 package dev.doctor4t.wathe.cca;
 
 import dev.doctor4t.wathe.Wathe;
+import dev.doctor4t.wathe.game.GameConstants;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -91,7 +92,10 @@ public class PlayerInstinctComponent implements AutoSyncedComponent, ServerTicki
         }
         return this.HOLD_DRAIN_PER_SECOND;}
 
-    public float getRECHARGE_PER_SECOND() {return this.RECHARGE_PER_SECOND;}
+    public float getRECHARGE_PER_SECOND() {
+        if (PlayerOutsideComponent.KEY.get(player).getOutsideTicks() >= GameConstants.OUTSIDE_PENALTY_MINOR) return 0;
+        return this.RECHARGE_PER_SECOND;
+    }
 
     public float getINITIAL_DRAIN() {return this.INITIAL_DRAIN;}
 

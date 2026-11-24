@@ -175,6 +175,7 @@ public class GameFunctions {
             PlayerInstinctComponent.KEY.get(serverPlayerEntity).reset();
             PlayerStaminaComponent.KEY.get(serverPlayerEntity).reset();
             PlayerArmorComponent.KEY.get(serverPlayerEntity).reset();
+            PlayerOutsideComponent.KEY.get(serverPlayerEntity).reset();
             TrainVoicePlugin.resetPlayer(serverPlayerEntity.getUuid());
 
             // remove item cooldowns
@@ -244,6 +245,7 @@ public class GameFunctions {
         PlayerInstinctComponent.KEY.get(player).reset();
         PlayerStaminaComponent.KEY.get(player).reset();
         PlayerArmorComponent.KEY.get(player).reset();
+        PlayerOutsideComponent.KEY.get(player).reset();
         TrainVoicePlugin.resetPlayer(player.getUuid());
 
         player.changeGameMode(net.minecraft.world.GameMode.ADVENTURE);

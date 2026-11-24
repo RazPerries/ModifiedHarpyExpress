@@ -22,7 +22,6 @@ public class PlayerArmorComponent implements AutoSyncedComponent, ServerTickingC
     public void sync() {KEY.sync(this.player);}
 
     public void reset() {
-        this.sync();
         this.hasArmorVest = false;
         this.armorTicks = -1;
         this.sync();

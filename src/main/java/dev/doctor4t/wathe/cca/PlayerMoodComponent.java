@@ -204,6 +204,8 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     }
 
     public float getMoodDrain() {
+        if (PlayerOutsideComponent.KEY.get(player).getOutsideTicks() > GameConstants.OUTSIDE_PENALTY_MAJOR && GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player)) return GameConstants.MOOD_DRAIN*3;
+        else if (PlayerOutsideComponent.KEY.get(player).getOutsideTicks() > GameConstants.OUTSIDE_PENALTY_MINOR && GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player)) return GameConstants.MOOD_DRAIN*2;
         return GameConstants.MOOD_DRAIN;
     }
 

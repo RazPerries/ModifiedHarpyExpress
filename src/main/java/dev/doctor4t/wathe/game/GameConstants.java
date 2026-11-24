@@ -111,6 +111,11 @@ public interface GameConstants {
     int MONEY_PER_DEATH = 25;
     int PSYCHO_MODE_ARMOUR = 1;
 
+    // Outside Penalty Timers
+    int OUTSIDE_PENALTY_MINOR = getInTicks(1, 0);
+    int OUTSIDE_PENALTY_MAJOR = getInTicks(2, 0);
+    int OUTSIDE_PENALTY_MAXIMUM = getInTicks(2, 30);
+
     // Timers
     int PSYCHO_TIMER = getInTicks(0, 30);
     int FIRECRACKER_TIMER = getInTicks(0, 15);

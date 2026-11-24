@@ -56,7 +56,7 @@ public class MurderGameMode extends GameMode {
             // passive money
             if (gameWorldComponent.canUseKillerFeatures(player)) {
                 Integer balanceToAdd = GameConstants.PASSIVE_MONEY_TICKER.apply(serverWorld.getTime());
-                if (balanceToAdd > 0) PlayerShopComponent.KEY.get(player).addToBalance(balanceToAdd);
+                if (balanceToAdd > 0 && PlayerOutsideComponent.KEY.get(player).getOutsideTicks() < GameConstants.OUTSIDE_PENALTY_MAJOR) PlayerShopComponent.KEY.get(player).addToBalance(balanceToAdd);
             }
 
             // check if some civilians are still alive
