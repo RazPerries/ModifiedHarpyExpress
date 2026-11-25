@@ -64,7 +64,7 @@ public class ClueEntity extends Entity {
 
         if (player.isCreative() && player.getStackInHand(Hand.MAIN_HAND).isEmpty()) {
             player.sendMessage(Text.literal("Yeeted Clue."), true);
-            this.kill();
+            this.discard();
             return ActionResult.SUCCESS;
         }
 
