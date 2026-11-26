@@ -291,7 +291,7 @@
   "item.wathe.derringer": "Derringer",
   "item.wathe.derringer.tooltip": "Point + Use at a player to shoot them (up to 8 blocks away)\nRevolver Variant: Has one bullet that replenishes after any kill. Halved range of standard revolver\nOnly available in Derringer Psycho Mode or Loose Ends Gamemode\n1s CD | Unlimited | Visible (Evil Item)",
   "item.wathe.firecracker": "Firecracker",
-  "item.wathe.firecracker.tooltip": "Use on a ground surface. Starts a 15s fuse\nGood to simulate gunshots and lure people\nNo CD | Single-Use | Visible",
+  "item.wathe.firecracker.tooltip": "Use on a ground surface. Starts a 15-5s fuse\nRight-click the firecracker in inventory to change fuse time.\nAvailable fuse times: 15s - 10s - 5s\nGood to simulate gunshots and lure people\nNo CD | Single-Use | Visible",
   "item.wathe.grenade": "Grenade",
   "item.wathe.grenade.tooltip": "Use to throw, explodes on impact\nHas roughly a 3x3 block radius. Is not your friend\nNo CD | Single-Use | Visible (Evil Item)",
   "item.wathe.key": "Key",

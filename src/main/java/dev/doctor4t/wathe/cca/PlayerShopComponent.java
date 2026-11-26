@@ -17,6 +17,7 @@ import net.minecraft.sound.SoundCategory;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
@@ -101,14 +102,17 @@ public class PlayerShopComponent implements AutoSyncedComponent, ServerTickingCo
 
     public static boolean useTrash(@NotNull PlayerEntity player) {
         ItemStack mainHandStack = player.getMainHandStack();
-        String itemName = player.getMainHandStack().getName().getString();
         if (mainHandStack.isEmpty() || mainHandStack.isOf(WatheItems.REVOLVER) || mainHandStack.isOf(WatheItems.BAT) ||
-                mainHandStack.isOf(WatheItems.KEY) || (Objects.equals(itemName, "Master Key"))) {
+                mainHandStack.isOf(WatheItems.KEY)) {
             return false;
-        } else {
-            player.getStackInHand(Hand.MAIN_HAND).setCount(0);
-            return true;
         }
+        if (FabricLoader.getInstance().isModLoaded("noellesroles")) {
+            if (mainHandStack.isOf(Registries.ITEM.get(Identifier.of("noellesroles", "master_key")))) {
+                return false;
+            }
+        }
+        player.getStackInHand(Hand.MAIN_HAND).setCount(0);
+        return true;
     }
 
     @Override
