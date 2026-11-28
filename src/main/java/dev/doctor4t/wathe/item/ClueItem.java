@@ -25,17 +25,19 @@ public class ClueItem extends Item implements AdventureUsable {
 
     @Override
     public TypedActionResult<ItemStack> use(@NotNull World world, PlayerEntity user, Hand hand) {
-        if (!user.isCreative() && user.isSneaking()) {
-            GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(world);
-            if (gameWorldComponent.canUseKillerFeatures(user)) {
-                if (user.getStackInHand(Hand.MAIN_HAND).isOf(WatheItems.CLUE) && user.getStackInHand(Hand.MAIN_HAND).getCount() >= 8) {
-                    PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(user);
-                    playerShopComponent.addToBalance(75);
-                    user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(8, user);
+        if (!world.isClient) {
+            if (!user.isCreative() && user.isSneaking()) {
+                GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(world);
+                if (gameWorldComponent.canUseKillerFeatures(user)) {
+                    if (user.getStackInHand(Hand.MAIN_HAND).isOf(WatheItems.CLUE) && user.getStackInHand(Hand.MAIN_HAND).getCount() >= 8) {
+                        PlayerShopComponent playerShopComponent = PlayerShopComponent.KEY.get(user);
+                        playerShopComponent.addToBalance(75);
+                        user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(8, user);
+                    }
                 }
             }
         }
-        return TypedActionResult.pass(user.getStackInHand(hand));
+        return TypedActionResult.success(user.getStackInHand(hand));
     }
 
     @Override

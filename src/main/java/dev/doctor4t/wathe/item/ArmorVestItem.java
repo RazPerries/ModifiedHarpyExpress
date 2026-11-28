@@ -22,16 +22,18 @@ public class ArmorVestItem extends Item implements AdventureUsable {
 
     @Override
     public TypedActionResult<ItemStack> use(@NotNull World world, PlayerEntity user, Hand hand) {
-        PlayerArmorComponent playerArmorComponent = PlayerArmorComponent.KEY.get(user);
-        if (!playerArmorComponent.hasArmorVest) {
-            playerArmorComponent.hasArmorVest = true;
-            user.playSoundToPlayer(SoundEvents.ITEM_WOLF_ARMOR_REPAIR, SoundCategory.MASTER, 0.2F, 1F);
-            user.sendMessage(Text.literal("You feel more protected as you put on this vest.").withColor(Color.LIGHT_GRAY.getRGB()), true);
-            user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(1, user);
-            return TypedActionResult.success(user.getStackInHand(hand));
-        } else {
-            user.sendMessage(Text.literal("You already have an armored vest on.").withColor(Color.LIGHT_GRAY.getRGB()), true);
-            return TypedActionResult.fail(user.getStackInHand(hand));
+        if (!world.isClient) {
+            PlayerArmorComponent playerArmorComponent = PlayerArmorComponent.KEY.get(user);
+            if (!playerArmorComponent.hasArmorVest) {
+                playerArmorComponent.hasArmorVest = true;
+                user.playSoundToPlayer(SoundEvents.ITEM_WOLF_ARMOR_REPAIR, SoundCategory.MASTER, 0.2F, 1F);
+                user.sendMessage(Text.literal("You feel more protected as you put on this vest.").withColor(Color.LIGHT_GRAY.getRGB()), true);
+                user.getStackInHand(Hand.MAIN_HAND).decrementUnlessCreative(1, user);
+                return TypedActionResult.success(user.getStackInHand(hand));
+            } else {
+                user.sendMessage(Text.literal("You already have an armored vest on.").withColor(Color.LIGHT_GRAY.getRGB()), true);
+            }
         }
+        return TypedActionResult.pass(user.getStackInHand(hand));
     }
 }
