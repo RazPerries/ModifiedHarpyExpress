@@ -13,6 +13,7 @@ import java.util.function.UnaryOperator;
 public interface WatheDataComponentTypes {
     ComponentType<String> OWNER = register("owner", stringBuilder -> stringBuilder.codec(Codec.STRING).packetCodec(PacketCodecs.STRING));
     ComponentType<String> POISONER = register("poisoner", stringBuilder -> stringBuilder.codec(Codec.STRING).packetCodec(PacketCodecs.STRING));
+    ComponentType<Boolean> ISFAKEPOISON = register("is_fake_poison", stringBuilder -> stringBuilder.codec(Codec.BOOL).packetCodec(PacketCodecs.BOOL));
     ComponentType<Boolean> USED = register("used", stringBuilder -> stringBuilder.codec(Codec.BOOL).packetCodec(PacketCodecs.BOOL));
     ComponentType<Integer> FUSE_TIMER = register("fuse_timer", stringBuilder -> stringBuilder.codec(Codec.INT).packetCodec(PacketCodecs.INTEGER));
 

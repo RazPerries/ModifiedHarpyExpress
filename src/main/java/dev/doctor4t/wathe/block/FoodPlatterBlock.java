@@ -79,8 +79,8 @@ public class FoodPlatterBlock extends BlockWithEntity {
                 return ActionResult.SUCCESS;
             }
         }
-        if (player.getStackInHand(Hand.MAIN_HAND).isOf(WatheItems.POISON_VIAL) && blockEntity.getPoisoner() == null) {
-            blockEntity.setPoisoner(player.getUuidAsString());
+        if (player.getStackInHand(Hand.MAIN_HAND).isOf(WatheItems.POISON_VIAL) && (blockEntity.getPoisoner() == null || blockEntity.isFakePoison())) {
+            blockEntity.setPoisoner(player.getUuidAsString(), false);
             player.getStackInHand(Hand.MAIN_HAND).decrement(1);
             player.playSoundToPlayer(SoundEvents.BLOCK_BREWING_STAND_BREW, SoundCategory.BLOCKS, 0.5f, 1f);
             return ActionResult.SUCCESS;
@@ -108,8 +108,10 @@ public class FoodPlatterBlock extends BlockWithEntity {
                 randomItem.set(DataComponentTypes.MAX_STACK_SIZE, 1);
                 String poisoner = blockEntity.getPoisoner();
                 if (poisoner != null) {
+                    boolean isFakePoison = blockEntity.isFakePoison();
                     randomItem.set(WatheDataComponentTypes.POISONER, poisoner);
-                    blockEntity.setPoisoner(null);
+                    randomItem.set(WatheDataComponentTypes.ISFAKEPOISON, isFakePoison);
+                    blockEntity.setPoisoner(null, false);
                 }
                 player.playSoundToPlayer(SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.BLOCKS, 1f, 1f);
                 player.setStackInHand(Hand.MAIN_HAND, randomItem);

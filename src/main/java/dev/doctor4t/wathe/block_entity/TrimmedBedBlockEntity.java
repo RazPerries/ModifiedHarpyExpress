@@ -18,19 +18,25 @@ import java.util.UUID;
 public class TrimmedBedBlockEntity extends BlockEntity {
     private boolean hasScorpion = false;
     private UUID poisoner;
+    private boolean isFakePoison = false;
 
     public boolean hasScorpion() {
         return hasScorpion;
     }
 
-    public void setHasScorpion(boolean hasScorpion, @Nullable UUID poisoner) {
+    public void setHasScorpion(boolean hasScorpion, @Nullable UUID poisoner, boolean isFakePoison) {
         this.hasScorpion = hasScorpion;
         this.poisoner = poisoner;
+        this.isFakePoison = isFakePoison;
         sync();
     }
 
     public UUID getPoisoner() {
         return poisoner;
+    }
+
+    public boolean isFakePoison() {
+        return this.isFakePoison;
     }
 
     public TrimmedBedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -68,6 +74,7 @@ public class TrimmedBedBlockEntity extends BlockEntity {
         super.writeNbt(nbt, registryLookup);
         nbt.putBoolean("hasScorpion", this.hasScorpion);
         if (this.poisoner != null) nbt.putUuid("poisoner", this.poisoner);
+        nbt.putBoolean("isFakePoison", this.isFakePoison);
     }
 
     @Override
@@ -75,5 +82,6 @@ public class TrimmedBedBlockEntity extends BlockEntity {
         super.readNbt(nbt, registryLookup);
         this.hasScorpion = nbt.getBoolean("hasScorpion");
         this.poisoner = nbt.containsUuid("poisoner") ? nbt.getUuid("poisoner") : null;
+        this.isFakePoison = nbt.getBoolean("isFakePoison") && nbt.getBoolean("isFakePoison");
     }
 }

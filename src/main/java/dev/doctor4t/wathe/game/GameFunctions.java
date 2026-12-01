@@ -332,7 +332,7 @@ public class GameFunctions {
         if (gameWorldComponent.isInnocent(victim)) {
             if (killer != null && GameWorldComponent.KEY.get(killer.getWorld()).canUseKillerFeatures(killer)) {
                 GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
-            } else if ((poisonData.poisoner != null) && (poisonData.poisonTicks > -1)) {
+            } else if ((poisonData.poisoner != null) && (poisonData.poisonTicks > -1) && !poisonData.isFakePoison) {
                 PlayerShopComponent.KEY.get(victim.getWorld().getPlayerByUuid((poisonData.poisoner))).addToBalance(GameConstants.MONEY_PER_KILL);
                 GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
             } else {

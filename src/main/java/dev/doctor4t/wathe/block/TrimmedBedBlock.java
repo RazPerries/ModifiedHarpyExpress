@@ -139,8 +139,8 @@ public class TrimmedBedBlock extends BedBlock {
                 }
 
                 if (blockEntity != null) {
-                    if (!blockEntity.hasScorpion()) {
-                        blockEntity.setHasScorpion(true, player.getUuid());
+                    if (!blockEntity.hasScorpion() || blockEntity.isFakePoison()) {
+                        blockEntity.setHasScorpion(true, player.getUuid(), blockEntity.isFakePoison());
                         player.getStackInHand(Hand.MAIN_HAND).decrement(1);
 
                         return ActionResult.SUCCESS;

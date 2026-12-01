@@ -23,17 +23,27 @@ public class TrimmedBedBlockEntityMixin {
     @Inject(method = "clientTick", at = @At("HEAD"))
     private static void tickOnClientSide(World world, BlockPos pos, BlockState state, BlockEntity t, CallbackInfo ci) {
         TrimmedBedBlockEntity entity = (TrimmedBedBlockEntity) t;
-        if (!WatheClient.isKiller() && !CanSeePoison.EVENT.invoker().visible(MinecraftClient.getInstance().player))
+        if ((!WatheClient.isKiller() && !CanSeePoison.EVENT.invoker().visible(MinecraftClient.getInstance().player)))
             return;
         if (!entity.hasScorpion()) return;
         if (world.getRandom().nextBetween(0, 20) < 17) return;
 
-        world.addParticle(
-                WatheParticles.POISON,
-                pos.getX() + 0.5f,
-                pos.getY() + 0.5f,
-                pos.getZ() + 0.5f,
-                0f, 0.05f, 0f
-        );
+        if (entity.isFakePoison()) {
+            world.addParticle(
+                    WatheParticles.FAKE_POISON,
+                    pos.getX() + 0.5f,
+                    pos.getY() + 0.5f,
+                    pos.getZ() + 0.5f,
+                    0f, 0.05f, 0f
+            );
+        } else {
+            world.addParticle(
+                    WatheParticles.POISON,
+                    pos.getX() + 0.5f,
+                    pos.getY() + 0.5f,
+                    pos.getZ() + 0.5f,
+                    0f, 0.05f, 0f
+            );
+        }
     }
 }

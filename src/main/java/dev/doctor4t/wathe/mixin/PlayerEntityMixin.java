@@ -111,10 +111,11 @@ public abstract class PlayerEntityMixin extends LivingEntity {
         String poisoner = stack.getOrDefault(WatheDataComponentTypes.POISONER, null);
         if (poisoner != null) {
             int poisonTicks = PlayerPoisonComponent.KEY.get(this).poisonTicks;
+            boolean isFakePoison = stack.getOrDefault(WatheDataComponentTypes.ISFAKEPOISON, false);
             if (poisonTicks == -1) {
-                PlayerPoisonComponent.KEY.get(this).setPoisonTicks(world.getRandom().nextBetween(PlayerPoisonComponent.clampTime.getLeft(), PlayerPoisonComponent.clampTime.getRight()), UUID.fromString(poisoner));
+                PlayerPoisonComponent.KEY.get(this).setPoisonTicks(world.getRandom().nextBetween(PlayerPoisonComponent.clampTime.getLeft(), PlayerPoisonComponent.clampTime.getRight()), UUID.fromString(poisoner), isFakePoison);
             } else {
-                PlayerPoisonComponent.KEY.get(this).setPoisonTicks(MathHelper.clamp(poisonTicks - world.getRandom().nextBetween(100, 300), 0, PlayerPoisonComponent.clampTime.getRight()), UUID.fromString(poisoner));
+                PlayerPoisonComponent.KEY.get(this).setPoisonTicks(MathHelper.clamp(poisonTicks - world.getRandom().nextBetween(100, 300), 0, PlayerPoisonComponent.clampTime.getRight()), UUID.fromString(poisoner), isFakePoison);
             }
         }
     }

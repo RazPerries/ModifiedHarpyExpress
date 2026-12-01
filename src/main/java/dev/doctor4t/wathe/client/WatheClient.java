@@ -407,9 +407,9 @@ public class WatheClient implements ClientModInitializer {
                 }
                 int actualMoodColor;
                 float mood = PlayerMoodComponent.KEY.get(target).getMood();
-                PlayerPoisonComponent poisonData = PlayerPoisonComponent.KEY.get(target);
-                if (poisonData.poisonTicks > -1) {
-                    actualMoodColor = 0x8700CF;
+                if (PlayerPoisonComponent.KEY.get(target).poisonTicks > -1) {
+                    if (PlayerPoisonComponent.KEY.get(target).isFakePoison) actualMoodColor = 0xFE90FF;
+                    else actualMoodColor = 0x8700CF;
                 } else if (mood < GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
                     actualMoodColor = 0x171DC6;
                 } else if (mood < GameConstants.MID_MOOD_THRESHOLD) {

@@ -35,12 +35,22 @@ public class BeveragePlateBlockEntityMixin {
         if (world.getRandom().nextBetween(0, 20) < 17) {
             return;
         }
-        world.addParticle(
-                WatheParticles.POISON,
-                pos.getX() + 0.5f,
-                pos.getY(),
-                pos.getZ() + 0.5f,
-                0f, 0.05f, 0f
-        );
+        if (tray.isFakePoison()) {
+            world.addParticle(
+                    WatheParticles.FAKE_POISON,
+                    pos.getX() + 0.5f,
+                    pos.getY(),
+                    pos.getZ() + 0.5f,
+                    0f, 0.05f, 0f
+            );
+        } else {
+            world.addParticle(
+                    WatheParticles.POISON,
+                    pos.getX() + 0.5f,
+                    pos.getY(),
+                    pos.getZ() + 0.5f,
+                    0f, 0.05f, 0f
+            );
+        }
     }
 }

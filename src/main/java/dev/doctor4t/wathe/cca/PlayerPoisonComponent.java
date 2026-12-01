@@ -29,6 +29,8 @@ public class PlayerPoisonComponent implements AutoSyncedComponent, ServerTicking
     public boolean pulsing = false;
     public UUID poisoner;
 
+    public boolean isFakePoison = false;
+
     public PlayerPoisonComponent(PlayerEntity player) {
         this.player = player;
     }
@@ -87,18 +89,25 @@ public class PlayerPoisonComponent implements AutoSyncedComponent, ServerTicking
             this.poisonTicks--;
             if (this.poisonTicks == 0) {
                 this.poisonTicks = -1;
-                GameFunctions.killPlayer(this.player, true, this.poisoner == null ? null : this.player.getWorld().getPlayerByUuid(this.poisoner), GameConstants.DeathReasons.POISON);
+                if (!isFakePoison) GameFunctions.killPlayer(this.player, true, this.poisoner == null ? null : this.player.getWorld().getPlayerByUuid(this.poisoner), GameConstants.DeathReasons.POISON);
                 this.poisoner = null;
+                this.isFakePoison = false;
                 this.sync();
             }
         }
     }
 
-    public void setPoisonTicks(int ticks, UUID poisoner) {
-        this.poisoner = poisoner;
-        this.poisonTicks = ticks;
-        if (this.initialPoisonTicks == 0) this.initialPoisonTicks = ticks;
-        this.sync();
+    public void setPoisonTicks(int ticks, UUID poisoner, boolean isFakePoison) {
+        if (isFakePoison && this.poisonTicks > -1 && !this.isFakePoison) {
+            this.poisonTicks = this.poisonTicks/2;
+            this.sync();
+        } else {
+            this.poisoner = poisoner;
+            this.poisonTicks = ticks;
+            this.isFakePoison = isFakePoison;
+            if (this.initialPoisonTicks == 0) this.initialPoisonTicks = ticks;
+            this.sync();
+        }
     }
 
     @Override
@@ -106,6 +115,7 @@ public class PlayerPoisonComponent implements AutoSyncedComponent, ServerTicking
         if (this.poisoner != null) tag.putUuid("poisoner", this.poisoner);
         tag.putInt("poisonTicks", this.poisonTicks);
         tag.putInt("initialPoisonTicks", this.initialPoisonTicks);
+        tag.putBoolean("isFakePoison", this.isFakePoison);
     }
 
     @Override
@@ -113,5 +123,6 @@ public class PlayerPoisonComponent implements AutoSyncedComponent, ServerTicking
         this.poisoner = tag.contains("poisoner") ? tag.getUuid("poisoner") : null;
         this.poisonTicks = tag.contains("poisonTicks") ? tag.getInt("poisonTicks") : -1;
         this.initialPoisonTicks = tag.contains("initialPoisonTicks") ? tag.getInt("initialPoisonTicks") : 0;
+        this.isFakePoison = tag.contains("isFakePoison") && tag.getBoolean("isFakePoison");
     }
 }

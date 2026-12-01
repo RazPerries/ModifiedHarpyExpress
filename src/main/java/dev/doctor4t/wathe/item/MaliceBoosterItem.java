@@ -30,7 +30,7 @@ public class MaliceBoosterItem extends Item {
             serverPlayerEntity.incrementStat(Stats.USED.getOrCreateStat(this));
             PlayerInstinctComponent playerInstinctComponent = PlayerInstinctComponent.KEY.get(serverPlayerEntity);
             playerInstinctComponent.setInstinctCharge(playerInstinctComponent.getCharge() + 60.0f);
-            PlayerPoisonComponent.KEY.get(serverPlayerEntity).setPoisonTicks(0, null);
+            PlayerPoisonComponent.KEY.get(serverPlayerEntity).setPoisonTicks(0, null, false);
         }
         return stack;
     }

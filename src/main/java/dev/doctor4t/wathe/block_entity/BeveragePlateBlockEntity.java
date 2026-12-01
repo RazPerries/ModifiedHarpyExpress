@@ -21,6 +21,7 @@ import java.util.Optional;
 public class BeveragePlateBlockEntity extends BlockEntity {
     private final List<ItemStack> storedItems = new ArrayList<>();
     private String poisoner = null;
+    private boolean isFakePoison = false;
     private PlateType plate = PlateType.DRINK;
 
     public BeveragePlateBlockEntity(BlockPos pos, BlockState state) {
@@ -52,9 +53,14 @@ public class BeveragePlateBlockEntity extends BlockEntity {
         return this.poisoner;
     }
 
-    public void setPoisoner(String poisoner) {
+    public void setPoisoner(String poisoner, boolean isFakePoison) {
         this.poisoner = poisoner;
+        this.isFakePoison = isFakePoison;
         this.sync();
+    }
+
+    public boolean isFakePoison() {
+        return this.isFakePoison;
     }
 
     public boolean isDrink() {
@@ -76,6 +82,7 @@ public class BeveragePlateBlockEntity extends BlockEntity {
         }
         nbt.put("Items", itemsNbt);
         if (this.poisoner != null) nbt.putString("poisoner", this.poisoner);
+        nbt.putBoolean("isFakePoison", this.isFakePoison);
         nbt.putBoolean("Drink", this.plate == PlateType.DRINK);
     }
 
@@ -91,6 +98,7 @@ public class BeveragePlateBlockEntity extends BlockEntity {
             }
         }
         this.poisoner = nbt.contains("poisoner") ? nbt.getString("poisoner") : null;
+        this.isFakePoison = nbt.getBoolean("isFakePoison") && nbt.getBoolean("isFakePoison");
         this.plate = nbt.getBoolean("Drink") ? PlateType.DRINK : PlateType.FOOD;
     }
 

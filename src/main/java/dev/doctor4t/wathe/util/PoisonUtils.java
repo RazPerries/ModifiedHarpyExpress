@@ -66,20 +66,19 @@ public class PoisonUtils {
         if (blockEntity == null) return;
 
         if (!world.isClient) {
-            blockEntity.setHasScorpion(false, null);
+            boolean isFakePoison = blockEntity.isFakePoison();
+            blockEntity.setHasScorpion(false, null, isFakePoison);
             int poisonTicks = PlayerPoisonComponent.KEY.get(player).poisonTicks;
-
             UUID poisoner = blockEntity.getPoisoner();
-
             if (poisonTicks == -1) {
                 PlayerPoisonComponent.KEY.get(player).setPoisonTicks(
                         world.getRandom().nextBetween(PlayerPoisonComponent.clampTime.getLeft(), PlayerPoisonComponent.clampTime.getRight()),
-                        poisoner
+                        poisoner, isFakePoison
                 );
             } else {
                 PlayerPoisonComponent.KEY.get(player).setPoisonTicks(
                         MathHelper.clamp(poisonTicks - world.getRandom().nextBetween(100, 300), 0, PlayerPoisonComponent.clampTime.getRight()),
-                        poisoner
+                        poisoner, isFakePoison
                 );
             }
 
