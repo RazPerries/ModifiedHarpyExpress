@@ -61,13 +61,13 @@ public class WatheItemTooltips {
         });
     }
 
-    private static void addTooltipForItem(Item item, @NotNull ItemStack itemStack, List<Text> tooltipList) {
+    public static void addTooltipForItem(Item item, @NotNull ItemStack itemStack, List<Text> tooltipList) {
         if (itemStack.isOf(item)) {
             tooltipList.addAll(TextUtils.getTooltipForItem(item, Style.EMPTY.withColor(REGULAR_TOOLTIP_COLOR)));
         }
     }
 
-    private static void addCooldownText(Item item, List<Text> tooltipList, @NotNull ItemStack itemStack) {
+    public static void addCooldownText(Item item, List<Text> tooltipList, @NotNull ItemStack itemStack) {
         if (!itemStack.isOf(item)) return;
         ItemCooldownManager itemCooldownManager = MinecraftClient.getInstance().player.getItemCooldownManager();
         if (itemCooldownManager.isCoolingDown(item)) {
