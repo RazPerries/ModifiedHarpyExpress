@@ -61,7 +61,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     @ModifyReturnValue(method = "getMovementSpeed", at = @At("RETURN"))
     public float wathe$overrideMovementSpeed(float original) {
         if (GameFunctions.isPlayerAliveAndSurvival((PlayerEntity) (Object) this)) {
-            return this.isSprinting() ? 0.1f : 0.07f;
+            return this.isSprinting() ? Math.max(original - 0.03f, 0) : Math.max(original - 0.03f, 0);
         } else {
             return original;
         }

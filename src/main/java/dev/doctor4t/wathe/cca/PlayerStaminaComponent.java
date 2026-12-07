@@ -35,7 +35,7 @@ public class PlayerStaminaComponent implements AutoSyncedComponent {
 
     public float getStaminaDrain() {
         if (PlayerPsychoComponent.KEY.get(player).psychoTicks > 0) {
-            return this.staminaDrain * 0.5f;
+            return Math.max(this.staminaDrain * 0.5f, 0);
         }
         return this.staminaDrain;
     }
