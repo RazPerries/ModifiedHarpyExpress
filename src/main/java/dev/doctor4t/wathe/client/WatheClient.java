@@ -253,7 +253,7 @@ public class WatheClient implements ClientModInitializer {
         ClientTickEvents.START_WORLD_TICK.register(clientWorld -> {
             prevInstinctLightLevel = instinctLightLevel;
             // instinct night vision
-            if (WatheClient.isInstinctEnabled()) {
+            if (WatheClient.isInstinctEnabled() || WatheClient.isNightVisionEnabled()) {
                 instinctLightLevel += .1f;
             } else {
                 instinctLightLevel -= .1f;
@@ -466,6 +466,10 @@ public class WatheClient implements ClientModInitializer {
                 } else {MinecraftClient.getInstance().player.sendMessage(Text.literal("You must have over 10% instinct to use.").formatted(Formatting.DARK_RED), true);}
             }
         }
+        return false;
+    }
+
+    public static boolean isNightVisionEnabled() {
         return false;
     }
 
