@@ -11,6 +11,7 @@ import dev.doctor4t.wathe.client.gui.RoundTextRenderer;
 import dev.doctor4t.wathe.client.gui.StoreRenderer;
 import dev.doctor4t.wathe.client.gui.TimeRenderer;
 import dev.doctor4t.wathe.client.model.WatheModelLayers;
+import dev.doctor4t.wathe.client.model.item.ItemExtraModel;
 import dev.doctor4t.wathe.client.model.item.KnifeModelLoadingPlugin;
 import dev.doctor4t.wathe.client.render.block_entity.PlateBlockEntityRenderer;
 import dev.doctor4t.wathe.client.render.block_entity.SecurityItemHolderEntityRenderer;
@@ -244,6 +245,7 @@ public class WatheClient implements ClientModInitializer {
         OptionLocker.overrideSoundCategoryVolume("ambient", 1.0);
         OptionLocker.overrideSoundCategoryVolume("voice", 1.0);
 
+        ItemExtraModel.registerExtraModel(WatheItems.CIGARETTE);
 
         // Item tooltips
         WatheItemTooltips.addTooltips();

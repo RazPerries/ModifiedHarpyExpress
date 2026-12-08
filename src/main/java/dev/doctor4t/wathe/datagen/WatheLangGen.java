@@ -119,6 +119,7 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add(TextUtils.getItemTranslationKey(WatheItems.CLUE) + ".tooltip", "Currency for Vending Machines. Using 4 clues will give you a random civilian item\nFor Innocents: using 12 clues will give you a vault key if it hasn't been taken\nUsing 16 clues will instead give you an emergency revolver\nFor Evils: A stack of 8 clues can be redeemed for 75 coins (shift + right-click to redeem)");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.MALICE_BOOSTER) + ".tooltip", "Drink to regain 60% instinct and cure Poison\nHas an unusual drinking sound. Don't drink near civilians!\nNo CD | Consumable | Visible (Evil Item)");
         builder.add(TextUtils.getItemTranslationKey(WatheItems.ARMOR_VEST) + ".tooltip", "Use to apply a layer of protect to yourself\nProtects against one instance of bullet/knife attack\nNo CD | Single-Use | Visible (Vault Item)");
+        builder.add(TextUtils.getItemTranslationKey(WatheItems.CIGARETTE) + ".tooltip", "A smoking item for the smoking task\nRequired to be adjacent to an ash tray or be outside to use\nHold use for 3s to puff out a smoke\n2s CD | 2 Uses | Visible (Task Item)");
 
         builder.add("game.win.killers", "The killers reached their kill count, they win!");
         builder.add("game.win.passengers", "All killers were eliminated: the passengers win!");
@@ -132,6 +133,9 @@ public class WatheLangGen extends FabricLanguageProvider {
         builder.add("task.fake", "You could fake ");
         builder.add("task.sleep", "getting some sleep.");
         builder.add("task.outside", "getting some fresh air.");
+        builder.add("task.sit", "sitting down somewhere.");
+        builder.add("task.binge", "binging on food and drinks.");
+        builder.add("task.smoke", "having a smoke break.");
         builder.add("task.drink", "getting a drink.");
         builder.add("task.eat", "getting a snack.");
         builder.add("game.player.stung", "You feel something stinging you in your sleep.");

@@ -42,6 +42,7 @@ public interface GameConstants {
         ITEM_COOLDOWNS.put(WatheItems.BLACKOUT, getInTicks(2, 0));
         ITEM_COOLDOWNS.put(WatheItems.CEREMONIAL_DAGGER, getInTicks(0, 30));
         ITEM_COOLDOWNS.put(WatheItems.SHANK, getInTicks(0, 50));
+        ITEM_COOLDOWNS.put(WatheItems.CIGARETTE, getInTicks(0, 2));
     }
 
     int JAMMED_DOOR_TIME = getInTicks(0, 40);
@@ -56,8 +57,12 @@ public interface GameConstants {
     int TIME_TO_FIRST_TASK = getInTicks(0, 30);
     int MIN_TASK_COOLDOWN = getInTicks(0, 30);
     int MAX_TASK_COOLDOWN = getInTicks(1, 0);
-    int SLEEP_TASK_DURATION = getInTicks(0, 8);
-    int OUTSIDE_TASK_DURATION = getInTicks(0, 8);
+    int SLEEP_TASK_DURATION = getInTicks(0, 12);
+    int OUTSIDE_TASK_DURATION = getInTicks(0, 12);
+    int SITTING_TASK_DURATION = getInTicks(0, 8);
+    int SMOKE_COUNT = 2;
+    int BINGE_EAT_COUNT = 2;
+    int BINGE_DRINK_COUNT = 2;
     float MID_MOOD_THRESHOLD = 0.55f;
     float DEPRESSIVE_MOOD_THRESHOLD = 0.2f;
     float ITEM_PSYCHOSIS_CHANCE = .5f; // in percent

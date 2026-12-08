@@ -294,6 +294,7 @@ public interface WatheBlocks {
     ), WatheItems.DECORATION_GROUP);
     Block CHIMNEY = registrar.createWithItem("chimney", new ChimneyBlock(AbstractBlock.Settings.copy(Blocks.BEDROCK).noCollision()), WatheItems.DECORATION_GROUP);
     Block VENDING_MACHINE = registrar.createWithItem("vending_machine", new VendingMachineBlock(AbstractBlock.Settings.copy(Blocks.TERRACOTTA)), WatheItems.DECORATION_GROUP);
+    Block ASH_TRAY = registrar.createWithItem("ash_tray", new AshTrayBlock(AbstractBlock.Settings.copy(Blocks.TERRACOTTA)), WatheItems.DECORATION_GROUP);
 
     // Op
     Block BARRIER_PANEL = registrar.createWithItem("barrier_panel", new BarrierPanelBlock(AbstractBlock.Settings.copy(ANTHRACITE_STEEL_PANEL).strength(-1.0F, 3600000.8F).nonOpaque().sounds(BlockSoundGroup.STONE)), new Item.Settings().rarity(Rarity.EPIC), ItemGroups.OPERATOR);

@@ -17,6 +17,7 @@ public interface WatheParticles {
     SimpleParticleType POISON = (SimpleParticleType) registrar.create("poison", FabricParticleTypes.simple(true));
     SimpleParticleType FAKE_POISON = (SimpleParticleType) registrar.create("fake_poison", FabricParticleTypes.simple(true));
     SimpleParticleType BLACK_SMOKE = (SimpleParticleType) registrar.create("black_smoke", FabricParticleTypes.simple(true));
+    SimpleParticleType SMOKING_SMOKE = (SimpleParticleType) registrar.create("smoking_smoke", FabricParticleTypes.simple(true));
 
     static void initialize() {
         registrar.registerEntries();
@@ -30,5 +31,6 @@ public interface WatheParticles {
         ParticleFactoryRegistry.getInstance().register(POISON, PoisonParticle.Factory::new);
         ParticleFactoryRegistry.getInstance().register(FAKE_POISON, FakePoisonParticle.Factory::new);
         ParticleFactoryRegistry.getInstance().register(BLACK_SMOKE, BlackSmokeParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(SMOKING_SMOKE, SmokingSmokeParticle.Factory::new);
     }
 }

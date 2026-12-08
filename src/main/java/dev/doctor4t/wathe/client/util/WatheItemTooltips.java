@@ -58,6 +58,7 @@ public class WatheItemTooltips {
             addTooltipForItem(WatheItems.MALICE_BOOSTER, itemStack, tooltipList);
             addTooltipForItem(WatheItems.ARMOR_VEST, itemStack, tooltipList);
             addTooltipForItem(WatheItems.SHANK, itemStack, tooltipList);
+            addTooltipForItem(WatheItems.CIGARETTE, itemStack, tooltipList);
         });
     }
 

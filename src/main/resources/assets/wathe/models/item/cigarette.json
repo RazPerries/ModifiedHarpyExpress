@@ -1,0 +1,52 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "item/generated",
+	"textures": {
+		"layer0": "wathe:item/cigarette"
+	},
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [-60, -20, 180],
+			"translation": [-2, 0.25, 0],
+			"scale": [0.45, 0.45, 0.45]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [-60, -20, 80],
+			"translation": [-2, 0.25, 0],
+			"scale": [0.45, 0.45, 0.45]
+		},
+		"firstperson_righthand": {
+			"rotation": [20, -70, -40],
+			"translation": [-2, 3, 1],
+			"scale": [0.68, 0.68, 0.68]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, -87.5, -130],
+			"translation": [-0.25, 3, 1],
+			"scale": [0.68, 0.68, 0.68]
+		},
+		"ground": {
+			"translation": [0, 2, 0],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"head": {
+			"rotation": [0, -180, 135],
+			"translation": [-0.25, 7.75, -1]
+		},
+		"fixed": {
+			"rotation": [0, -180, 0]
+		},
+		"on_shelf": {
+			"rotation": [0, -180, 0]
+		}
+	},
+	"overrides": [
+		{
+			"predicate": {
+				"wathe:using": 1.0
+			},
+			"model": "wathe:item/cigarette_lit"
+		}
+	]
+}

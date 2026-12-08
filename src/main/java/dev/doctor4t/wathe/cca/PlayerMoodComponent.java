@@ -21,6 +21,8 @@ import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
+import net.minecraft.util.Colors;
 import net.minecraft.util.Util;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -49,7 +51,8 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     1 = Civilian
     2 = Killer
      */
-    private int MoodType = 0;
+    public int MoodType = 0;
+    public int TaskCount = 0;
 
     public PlayerMoodComponent(PlayerEntity player) {
         this.player = player;
@@ -66,6 +69,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         this.psychosisItems.clear();
         this.setMood(1f);
         this.MoodType = 0;
+        this.TaskCount = 0;
         this.sync();
     }
 
@@ -142,6 +146,10 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
                 removals.add(task.getType());
                 this.setMood(this.mood + getMoodGain());
 
+                if (!longTasks.contains(task.getType())) {
+                    this.TaskCount++;
+                }
+
                 PlayerInstinctComponent instinctComponent = PlayerInstinctComponent.KEY.get(this.player);
                 instinctComponent.setInstinctCharge(instinctComponent.getCharge() + instinctComponent.TASK_INSTINCT_REGEN);
 
@@ -158,11 +166,25 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         if (!this.tasks.isEmpty()) return null;
         HashMap<Task, Float> map = new HashMap<>();
         float total = 0f;
-        for (Task task : Task.values()) {
-            if (this.tasks.containsKey(task)) continue;
-            float weight = 1f / this.timesGotten.getOrDefault(task, 1);
-            map.put(task, weight);
-            total += weight;
+        int longTaskTime = player.getWorld().random.nextBetween(2,4);
+        if (this.TaskCount >= longTaskTime) {
+            this.TaskCount = 0;
+            for (Task task : longTasks) {
+                if (this.tasks.containsKey(task)) continue;
+                float weight = 1f / this.timesGotten.getOrDefault(task, 1);
+                if (task.equals(Task.OUTSIDE) && PlayerOutsideComponent.KEY.get(player).getOutsideTicks() > GameConstants.getInTicks(0,15)) {
+                    weight = 0f;
+                }
+                map.put(task, weight);
+                total += weight;
+            }
+        } else {
+            for (Task task : lightTasks) {
+                if (this.tasks.containsKey(task)) continue;
+                float weight = 1f / this.timesGotten.getOrDefault(task, 1);
+                map.put(task, weight);
+                total += weight;
+            }
         }
         float random = this.player.getRandom().nextFloat() * total;
         for (Map.Entry<Task, Float> entry : map.entrySet()) {
@@ -173,6 +195,9 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
                     case OUTSIDE -> new OutsideTask(GameConstants.OUTSIDE_TASK_DURATION);
                     case EAT -> new EatTask();
                     case DRINK -> new DrinkTask();
+                    case SMOKE -> new SmokeTask();
+                    case SIT -> new SittingTask(GameConstants.SITTING_TASK_DURATION);
+                    case BINGE -> new BingeTask();
                 };
             }
         }
@@ -215,10 +240,26 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
 
     public void eatFood() {
         if (this.tasks.get(Task.EAT) instanceof EatTask eatTask) eatTask.fulfilled = true;
+        if (this.tasks.get(Task.BINGE) instanceof BingeTask bingeTask) {
+            bingeTask.eatCount++;
+            if (bingeTask.eatCount >= GameConstants.BINGE_EAT_COUNT && !(bingeTask.drinkCount >= GameConstants.BINGE_DRINK_COUNT)) {
+                player.sendMessage(Text.literal("I've had enough food. I want more drinks now.").withColor(Colors.LIGHT_GRAY), true);
+            }
+        }
     }
 
     public void drinkCocktail() {
         if (this.tasks.get(Task.DRINK) instanceof DrinkTask drinkTask) drinkTask.fulfilled = true;
+        if (this.tasks.get(Task.BINGE) instanceof BingeTask bingeTask) {
+            bingeTask.drinkCount++;
+            if (bingeTask.drinkCount >= GameConstants.BINGE_DRINK_COUNT && !(bingeTask.eatCount >= GameConstants.BINGE_EAT_COUNT)) {
+                player.sendMessage(Text.literal("I've had enough drinks. I want more food now.").withColor(Colors.LIGHT_GRAY), true);
+            }
+        }
+    }
+
+    public void smokeCount() {
+        if (this.tasks.get(Task.SMOKE) instanceof SmokeTask smokeTask) smokeTask.smokeCount++;
     }
 
     public boolean isLowerThanMid() {
@@ -232,10 +273,10 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     public HashMap<UUID, ItemStack> getPsychosisItems() {
         return this.psychosisItems;
     }
-
     @Override
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
         tag.putFloat("mood", this.mood);
+        tag.putInt("TaskCount", this.TaskCount);
         NbtList tasks = new NbtList();
         for (TrainTask task : this.tasks.values()) tasks.add(task.toNbt());
         tag.put("tasks", tasks);
@@ -245,6 +286,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.@NotNull WrapperLookup registryLookup) {
         this.mood = tag.contains("mood", NbtElement.FLOAT_TYPE) ? tag.getFloat("mood") : 1f;
+        this.TaskCount = tag.contains("TaskCount", NbtElement.INT_TYPE) ? tag.getInt("TaskCount") : 0;
         this.tasks.clear();
         if (tag.contains("tasks", NbtElement.LIST_TYPE)) {
             for (NbtElement element : tag.getList("tasks", NbtElement.COMPOUND_TYPE)) {
@@ -263,7 +305,10 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         SLEEP(nbt -> new SleepTask(nbt.getInt("timer"))),
         OUTSIDE(nbt -> new OutsideTask(nbt.getInt("timer"))),
         EAT(nbt -> new EatTask()),
-        DRINK(nbt -> new DrinkTask());
+        DRINK(nbt -> new DrinkTask()),
+        SMOKE(nbt -> new SmokeTask()),
+        SIT(nbt -> new SittingTask(nbt.getInt("timer"))),
+        BINGE(nbt -> new BingeTask());
 
         public final @NotNull Function<NbtCompound, TrainTask> setFunction;
 
@@ -271,6 +316,10 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
             this.setFunction = function;
         }
     }
+
+    public static final Set<Task> lightTasks = Set.of(Task.EAT, Task.DRINK, Task.SMOKE, Task.SIT);
+
+    public static final Set<Task> longTasks = Set.of(Task.SLEEP, Task.OUTSIDE, Task.BINGE);
 
     public static class SleepTask implements TrainTask {
         private int timer;
@@ -392,6 +441,99 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         public NbtCompound toNbt() {
             NbtCompound nbt = new NbtCompound();
             nbt.putInt("type", Task.DRINK.ordinal());
+            return nbt;
+        }
+    }
+
+    public static class SmokeTask implements TrainTask {
+        private int smokeCount;
+
+        @Override
+        public boolean isFulfilled(@NotNull PlayerEntity player) {
+            return this.smokeCount >= GameConstants.SMOKE_COUNT;
+        }
+
+        @Override
+        public String getName() {
+            return "smoke";
+        }
+
+        @Override
+        public Task getType() {
+            return Task.SMOKE;
+        }
+
+        @Override
+        public NbtCompound toNbt() {
+            NbtCompound nbt = new NbtCompound();
+            nbt.putInt("type", Task.SMOKE.ordinal());
+            nbt.putInt("smokeCount", this.smokeCount);
+            return nbt;
+        }
+    }
+
+    public static class SittingTask implements TrainTask {
+        private int timer;
+
+        public SittingTask(int time) {
+            this.timer = time;
+        }
+
+        @Override
+        public void tick(@NotNull PlayerEntity player) {
+            if (player.getVehicle() != null && this.timer > 0) this.timer--;
+        }
+
+        @Override
+        public boolean isFulfilled(@NotNull PlayerEntity player) {
+            return this.timer <= 0;
+        }
+
+        @Override
+        public String getName() {
+            return "sit";
+        }
+
+        @Override
+        public Task getType() {
+            return Task.SIT;
+        }
+
+        @Override
+        public NbtCompound toNbt() {
+            NbtCompound nbt = new NbtCompound();
+            nbt.putInt("type", Task.SIT.ordinal());
+            nbt.putInt("timer", this.timer);
+            return nbt;
+        }
+    }
+
+    public static class BingeTask implements TrainTask {
+        private int drinkCount;
+        private int eatCount;
+
+
+        @Override
+        public boolean isFulfilled(@NotNull PlayerEntity player) {
+            return (this.drinkCount >= GameConstants.BINGE_DRINK_COUNT && this.eatCount >= GameConstants.BINGE_EAT_COUNT);
+        }
+
+        @Override
+        public String getName() {
+            return "binge";
+        }
+
+        @Override
+        public Task getType() {
+            return Task.BINGE;
+        }
+
+        @Override
+        public NbtCompound toNbt() {
+            NbtCompound nbt = new NbtCompound();
+            nbt.putInt("type", Task.BINGE.ordinal());
+            nbt.putInt("eatCount", this.eatCount);
+            nbt.putInt("drinkCount", this.drinkCount);
             return nbt;
         }
     }

@@ -381,6 +381,7 @@ public class WatheModelGen extends FabricModelProvider {
         generator.register(WatheItems.COSMOPOLITAN, SMALL_ITEM);
         generator.register(WatheItems.CHAMPAGNE, SMALL_ITEM);
         generator.register(WatheItems.GRENADE, SMALL_ITEM);
+        generator.register(WatheItems.CIGARETTE, SMALL_ITEM);
         generator.register(WatheItems.THROWN_GRENADE, SMALL_ITEM);
         generator.register(WatheItems.FIRECRACKER, SMALL_ITEM);
 
