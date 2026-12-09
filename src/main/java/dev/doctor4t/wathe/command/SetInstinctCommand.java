@@ -15,6 +15,7 @@ public class SetInstinctCommand {
     public static void register(CommandDispatcher<ServerCommandSource> dispatcher) {
         dispatcher.register(
                 CommandManager.literal("wathe:setInstinct")
+                        .requires(source -> source.hasPermissionLevel(2))
                         .then(CommandManager.literal("set")
                                 .then(CommandManager.argument("amount", FloatArgumentType.floatArg(0f))
                                         .executes(context -> set(ImmutableList.of(context.getSource().getEntityOrThrow()),  FloatArgumentType.getFloat(context, "amount")))

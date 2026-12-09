@@ -72,6 +72,7 @@ public class Wathe implements ModInitializer {
             SetMoneyCommand.register(dispatcher);
             SetMoodCommand.register(dispatcher);
             SetInstinctCommand.register(dispatcher);
+            SetBlackoutCommand.register(dispatcher);
             LockToSupportersCommand.register(dispatcher);
         }));
 

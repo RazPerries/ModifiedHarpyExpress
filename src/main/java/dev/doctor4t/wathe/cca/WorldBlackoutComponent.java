@@ -31,7 +31,7 @@ public class WorldBlackoutComponent implements AutoSyncedComponent, ServerTickin
     public static final ComponentKey<WorldBlackoutComponent> KEY = ComponentRegistry.getOrCreate(Wathe.id("blackout"), WorldBlackoutComponent.class);
     private final World world;
     private final List<BlackoutDetails> blackouts = new ArrayList<>();
-    private int ticks = 0;
+    public int ticks = 0;
 
     public WorldBlackoutComponent(World world) {
         this.world = world;
@@ -40,6 +40,10 @@ public class WorldBlackoutComponent implements AutoSyncedComponent, ServerTickin
     public void reset() {
         for (BlackoutDetails detail : this.blackouts) detail.end(this.world);
         this.blackouts.clear();
+    }
+
+    public void sync() {
+        KEY.sync(this.world);
     }
 
     @Override
@@ -58,6 +62,42 @@ public class WorldBlackoutComponent implements AutoSyncedComponent, ServerTickin
 
     public boolean isBlackoutActive() {
         return this.ticks > 0;
+    }
+
+    public void setBlackoutTicks(int ticks) {
+        if (ticks == 0) {
+            this.reset();
+        }
+        else if (!isBlackoutActive()) {
+            triggerCustomBlackout(ticks);
+        } else {
+            this.ticks = ticks;
+            this.sync();
+        }
+    }
+
+    public void triggerCustomBlackout(int ticks) {
+        MapVariablesWorldComponent areas = MapVariablesWorldComponent.KEY.get(world);
+
+        Box area = areas.playArea;
+        if (this.ticks > 0) return;
+        for (int x = (int) area.minX; x <= (int) area.maxX; x++) {
+            for (int y = (int) area.minY; y <= (int) area.maxY; y++) {
+                for (int z = (int) area.minZ; z <= (int) area.maxZ; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    BlockState state = this.world.getBlockState(pos);
+                    if (!state.contains(Properties.LIT) || !state.contains(WatheProperties.ACTIVE)) continue;
+                    int duration = ticks + this.world.random.nextInt(GameConstants.BLACKOUT_MAX_DURATION - GameConstants.BLACKOUT_MIN_DURATION);
+                    if (duration > this.ticks) this.ticks = duration;
+                    BlackoutDetails detail = new BlackoutDetails(pos, duration, state.get(Properties.LIT));
+                    detail.init(this.world);
+                    this.blackouts.add(detail);
+                }
+            }
+        }
+        if (this.world instanceof ServerWorld serverWorld) for (ServerPlayerEntity player : serverWorld.getPlayers()) {
+            player.networkHandler.sendPacket(new PlaySoundS2CPacket(Registries.SOUND_EVENT.getEntry(WatheSounds.AMBIENT_BLACKOUT), SoundCategory.PLAYERS, player.getX(), player.getY(), player.getZ(), 100f, 1f, player.getRandom().nextLong()));
+        }
     }
 
     public boolean triggerBlackout() {
