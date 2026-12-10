@@ -30,8 +30,8 @@ public class ClueEntityRenderer extends EntityRenderer<ClueEntity> {
 
     @Override
     public void render(@NotNull ClueEntity clue, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
-        boolean isCooldownActive = clue.getCooldownCheck();
-        if (isCooldownActive) return;
+        boolean canBePickedUp = clue.canBePickedUp();
+        if (!canBePickedUp) return;
         if (clue.age >= 2 || !(this.dispatcher.camera.getFocusedEntity().squaredDistanceTo(clue) < 12.25)) {
             matrices.push();
             matrices.translate(0, clue.getHeight() / 2f, 0);

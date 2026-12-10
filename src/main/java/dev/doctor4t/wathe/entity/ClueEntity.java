@@ -2,6 +2,7 @@ package dev.doctor4t.wathe.entity;
 
 import dev.doctor4t.wathe.client.WatheClient;
 import dev.doctor4t.wathe.game.GameConstants;
+import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -22,39 +23,24 @@ import java.util.function.Supplier;
 
 public class ClueEntity extends Entity {
     private static final TrackedData<Integer> DIRECTION = DataTracker.registerData(ClueEntity.class, TrackedDataHandlerRegistry.INTEGER);
-    private static final TrackedData<Boolean> ON_COOLDOWN = DataTracker.registerData(ClueEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-    public final int seed;
+    private static final TrackedData<Boolean> isInteractable = DataTracker.registerData(ClueEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     public int minCooldown = 40;
     public int maxCooldown = 60;
-
     public int cooldownTicks = 0;
-    public int selectedCooldown = -1;
 
     public ClueEntity(EntityType<?> type, World world) {
         super(type, world);
-        this.seed = this.random.nextInt();
     }
 
     @Override
     public void tick() {
         super.tick();
 
-        if (getCooldownCheck()) {
-            this.cooldownTicks++;
-        }
-
-        if (this.cooldownTicks >= this.selectedCooldown) {
-            if (!this.getWorld().isClient) {
-            this.setCooldownCheck(false);
-                }
-        }
-
-        if (WatheClient.isPlayerCreative()) {
-            Supplier<Float> randomGiver = () -> (random.nextFloat() - .5f) * .2f;
-            if (random.nextFloat() < .1f) {
-                this.getWorld().addParticle(ParticleTypes.END_ROD, this.getX() + randomGiver.get(), this.getY() + .2f + randomGiver.get() + this.getHeight() / 2f, this.getZ() + randomGiver.get(), 0, 0, 0);
-            }
+        if (this.cooldownTicks > 0) {
+            this.cooldownTicks--;
+        } if (this.cooldownTicks <= 0 && !this.canBePickedUp()) {
+            this.setInteractionStatus(true);
         }
     }
 
@@ -68,12 +54,12 @@ public class ClueEntity extends Entity {
             return ActionResult.SUCCESS;
         }
 
-        if (!player.isCreative() && !player.isSpectator()) {
+        if (GameFunctions.isPlayerAliveAndSurvival(player)) {
             if (player.getInventory().count(WatheItems.CLUE) >= 16) {
                 player.sendMessage(Text.literal("You cannot hold onto anymore clues."), true);
                 return ActionResult.PASS;
             } else {
-                if (player.getStackInHand(Hand.MAIN_HAND).isEmpty() && !this.getCooldownCheck()) {
+                if (player.getStackInHand(Hand.MAIN_HAND).isEmpty() && this.canBePickedUp()) {
                     this.clueCollected();
                     player.giveItemStack(WatheItems.CLUE.getDefaultStack());
                     return ActionResult.SUCCESS;
@@ -84,22 +70,16 @@ public class ClueEntity extends Entity {
     }
 
     public void clueCollected() {
-        this.setCooldownCheck(true);
-        this.cooldownTicks = 0;
-        this.selectedCooldown = GameConstants.getInTicks(0, random.nextBetween(minCooldown, maxCooldown));
+        this.setInteractionStatus(false);
+        this.cooldownTicks = this.getWorld().getRandom().nextBetween(minCooldown, maxCooldown);
     }
 
-    public boolean getCooldownCheck() {
-        return this.dataTracker.get(ON_COOLDOWN);
+    public boolean canBePickedUp() {
+        return this.dataTracker.get(isInteractable);
     }
 
-    public void setCooldownCheck(boolean check) {
-        this.dataTracker.set(ON_COOLDOWN, check);
-    }
-
-    public void forceCooldownTimer(int min, int max) {
-        this.cooldownTicks = GameConstants.getInTicks(0, random.nextBetween(min, max));
-        this.setCooldownCheck(true);
+    public void setInteractionStatus(boolean check) {
+        this.dataTracker.set(isInteractable, check);
     }
 
     @Override
@@ -118,22 +98,20 @@ public class ClueEntity extends Entity {
     @Override
     protected void initDataTracker(DataTracker.@NotNull Builder builder) {
         builder.add(DIRECTION, Direction.NORTH.getId());
-        builder.add(ON_COOLDOWN, false);
+        builder.add(isInteractable, false);
     }
 
     @Override
     protected void writeCustomDataToNbt(@NotNull NbtCompound nbt) {
         nbt.putInt("Direction", this.dataTracker.get(DIRECTION));
-        nbt.putBoolean("onCooldown", this.dataTracker.get(ON_COOLDOWN));
+        nbt.putBoolean("isInteractable", this.dataTracker.get(isInteractable));
         nbt.putInt("cooldownTicks", this.cooldownTicks);
-        nbt.putInt("selectedCooldown", this.selectedCooldown);
     }
 
     @Override
     protected void readCustomDataFromNbt(@NotNull NbtCompound nbt) {
         if (nbt.contains("Direction")) this.dataTracker.set(DIRECTION, nbt.getInt("Direction"));
-        if (nbt.contains("onCooldown")) this.dataTracker.set(ON_COOLDOWN, nbt.getBoolean("onCooldown"));
+        if (nbt.contains("isInteractable")) this.dataTracker.set(isInteractable, nbt.getBoolean("isInteractable"));
         this.cooldownTicks = nbt.contains("cooldownTicks") ? nbt.getInt("cooldownTicks") : 0;
-        this.selectedCooldown = nbt.contains("selectedCooldown") ? nbt.getInt("selectedCooldown") : -1;
     }
 }
