@@ -482,6 +482,7 @@ public class PlayerMoodComponent implements AutoSyncedComponent, ServerTickingCo
         @Override
         public void tick(@NotNull PlayerEntity player) {
             if (player.getVehicle() != null && this.timer > 0) this.timer--;
+            else if (player.getVehicle() == null && this.timer < GameConstants.SITTING_TASK_DURATION) this.timer = Math.min(this.timer + 2, GameConstants.SITTING_TASK_DURATION);
         }
 
         @Override

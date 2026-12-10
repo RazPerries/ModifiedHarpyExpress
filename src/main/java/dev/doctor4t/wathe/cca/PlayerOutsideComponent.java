@@ -2,6 +2,7 @@ package dev.doctor4t.wathe.cca;
 
 import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.game.GameConstants;
+import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryWrapper;
@@ -33,8 +34,8 @@ public class PlayerOutsideComponent implements AutoSyncedComponent, ServerTickin
 
     @Override
     public void serverTick() {
-        if (GameWorldComponent.KEY.get(player.getWorld()).isRunning() && isSkyVisibleAdjacent(this.player)
-                && !this.player.isSpectator() && !this.player.isCreative()) {
+        if (GameWorldComponent.KEY.get(this.player.getWorld()).isRunning() && isSkyVisibleAdjacent(this.player)
+                && GameFunctions.isPlayerAliveAndSurvival(this.player)) {
             if (this.outsideTicks == GameConstants.OUTSIDE_PENALTY_MAJOR) this.player.sendMessage(Text.literal("I'm freezing. I need to go inside now.").withColor(Color.LIGHT_GRAY.getRGB()), true);
             if (this.outsideTicks == GameConstants.OUTSIDE_PENALTY_MINOR) this.player.sendMessage(Text.literal("It's too cold. I feel my mind crumbling.").withColor(Color.LIGHT_GRAY.getRGB()), true);
             if (this.outsideTicks < GameConstants.OUTSIDE_PENALTY_MAXIMUM) {
@@ -43,9 +44,7 @@ public class PlayerOutsideComponent implements AutoSyncedComponent, ServerTickin
             }
         } else {
             if (outsideTicks > 0) {
-                this.outsideTicks--;
-                this.outsideTicks--;
-                if (this.outsideTicks < 0) this.outsideTicks = 0;
+                this.outsideTicks = Math.max(this.outsideTicks - 2, 0);
             }
         }
     }

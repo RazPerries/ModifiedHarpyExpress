@@ -101,7 +101,7 @@ public record GunShootPayload(int target) implements CustomPayload {
 
             if (!player.isCreative()) {
                 if (mainHandStack.isOf(WatheItems.REVOLVER) || mainHandStack.isOf(WatheItems.EMERGENCY_REVOLVER)) {
-                    if (GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player) && PlayerMoodComponent.KEY.get(player).getMood() <= 0.2) {
+                    if (GameWorldComponent.KEY.get(player.getWorld()).isInnocent(player) && PlayerMoodComponent.KEY.get(player).getMood() <= GameConstants.DEPRESSIVE_MOOD_THRESHOLD) {
                         player.getItemCooldownManager().set(WatheItems.EMERGENCY_REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.EMERGENCY_REVOLVER, 0) * 2);
                         player.getItemCooldownManager().set(WatheItems.REVOLVER, GameConstants.ITEM_COOLDOWNS.getOrDefault(WatheItems.REVOLVER, 0) * 2);
                     } else {

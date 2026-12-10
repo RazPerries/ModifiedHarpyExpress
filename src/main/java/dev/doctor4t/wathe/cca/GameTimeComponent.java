@@ -15,6 +15,7 @@ public class GameTimeComponent implements AutoSyncedComponent, CommonTickingComp
     public final World world;
     public int resetTime;
     public int time;
+    public int elaspedTime;
 
     public GameTimeComponent(World world) {
         this.world = world;
@@ -26,11 +27,13 @@ public class GameTimeComponent implements AutoSyncedComponent, CommonTickingComp
 
     public void reset() {
         this.setTime(this.resetTime);
+        this.elaspedTime = 0;
     }
 
     @Override
     public void tick() {
         if (!GameWorldComponent.KEY.get(this.world).isRunning()) return;
+        this.elaspedTime++;
         if (this.time <= 0) return;
         this.time--;
         if (this.time % 400 == 0) this.sync();
@@ -43,6 +46,8 @@ public class GameTimeComponent implements AutoSyncedComponent, CommonTickingComp
     public int getTime() {
         return this.time;
     }
+
+    public int getElaspedTime() {return this.elaspedTime;}
 
     public void addTime(int time) {
         this.setTime(this.time + time);
@@ -61,11 +66,13 @@ public class GameTimeComponent implements AutoSyncedComponent, CommonTickingComp
     public void writeToNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         tag.putInt("resetTime", this.resetTime);
         tag.putInt("time", this.time);
+        tag.putInt("elaspedTime", this.elaspedTime);
     }
 
     @Override
     public void readFromNbt(@NotNull NbtCompound tag, RegistryWrapper.WrapperLookup registryLookup) {
         this.resetTime = tag.getInt("resetTime");
         this.time = tag.getInt("time");
+        this.elaspedTime = tag.getInt("elaspedTime");
     }
 }
