@@ -328,18 +328,24 @@ public class GameFunctions {
         }
 
         GameWorldComponent gameWorldComponent = GameWorldComponent.KEY.get(victim.getWorld());
-        PlayerPoisonComponent poisonData = PlayerPoisonComponent.KEY.get(victim);
+
         if (gameWorldComponent.isInnocent(victim)) {
-            if (killer != null && GameWorldComponent.KEY.get(killer.getWorld()).canUseKillerFeatures(killer)) {
+            PlayerPoisonComponent poisonComponent = PlayerPoisonComponent.KEY.get(victim);
+            if (killer != null && !gameWorldComponent.isInnocent(killer)) {
                 GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
-            } else if ((poisonData.poisoner != null) && (poisonData.poisonTicks > -1) && !poisonData.isFakePoison) {
-                PlayerShopComponent.KEY.get(victim.getWorld().getPlayerByUuid((poisonData.poisoner))).addToBalance(GameConstants.MONEY_PER_KILL);
+
+            } else if (poisonComponent.poisoner != null && poisonComponent.poisonTicks > -1 && !poisonComponent.isFakePoison) {
+                PlayerEntity poisonerEntity = victim.getWorld().getPlayerByUuid(poisonComponent.poisoner);
+                if (poisonerEntity != null && gameWorldComponent.canUseKillerFeatures(poisonerEntity)) {
+                    PlayerShopComponent.KEY.get(poisonerEntity).addToBalance(GameConstants.MONEY_PER_KILL);
+                }
                 GameTimeComponent.KEY.get(victim.getWorld()).addTime(GameConstants.TIME_ON_CIVILIAN_KILL);
+
             } else {
                 if (victim.getWorld() instanceof ServerWorld serverWorld) {
-                    for (ServerPlayerEntity p : serverWorld.getPlayers()) {
-                        if (gameWorldComponent.canUseKillerFeatures(p)) {
-                            PlayerShopComponent.KEY.get(p).addToBalance(GameConstants.MONEY_PER_DEATH);
+                    for (ServerPlayerEntity serverPlayer : serverWorld.getPlayers()) {
+                        if (gameWorldComponent.canUseKillerFeatures(serverPlayer)) {
+                            PlayerShopComponent.KEY.get(serverPlayer).addToBalance(GameConstants.MONEY_PER_DEATH);
                         }
                     }
                 }
