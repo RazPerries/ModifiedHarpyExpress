@@ -1,10 +1,12 @@
 package dev.doctor4t.wathe.client.particle;
 
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.particle.*;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.particle.SimpleParticleType;
+import net.minecraft.util.math.BlockPos;
 
 public class SmokingSmokeParticle extends SpriteBillboardParticle {
     SmokingSmokeParticle(ClientWorld world, double x, double y, double z, double velocityX, double velocityY, double velocityZ) {
@@ -14,7 +16,7 @@ public class SmokingSmokeParticle extends SpriteBillboardParticle {
         this.maxAge = 60;
 
         this.gravityStrength = 3.0E-6F;
-        this.velocityY = velocityY + 0.3F;
+        this.velocityY = velocityY;
         this.velocityX = velocityX;
         this.velocityZ = velocityZ;
     }
@@ -25,12 +27,18 @@ public class SmokingSmokeParticle extends SpriteBillboardParticle {
         this.prevPosY = this.y;
         this.prevPosZ = this.z;
         if (this.age++ < this.maxAge && !(this.alpha <= 0.0F)) {
-            this.velocityY *= .95f;
-            if (this.velocityX >= 0) this.velocityX = Math.max(this.velocityX - .1f, 0);
-            else this.velocityX = Math.min(this.velocityX + .1f, 0);
-            if (this.velocityZ >= 0) this.velocityZ = Math.max(this.velocityZ - .1f, 0);
-            else this.velocityZ = Math.min(this.velocityZ + .1f, 0);
-            this.move(this.velocityX, this.velocityY, this.velocityZ);
+            if (this.velocityY < -0.05F) this.velocityY *= .62f;
+            else this.velocityY = Math.abs(this.velocityY * .95f);
+
+            this.velocityX *= 0.9F;
+            this.velocityZ *= 0.9F;
+
+            if (world.isSkyVisible(BlockPos.ofFloored(this.x, this.y, this.z))
+                    && GameWorldComponent.KEY.get(world).isRunning()) {
+                this.move(3.5, this.velocityY, this.velocityZ);
+            } else {
+                this.move(this.velocityX, this.velocityY, this.velocityZ);
+            }
 
             if (this.age >= this.maxAge - 60 && this.alpha > 0.01F) {
                 this.alpha -= 0.015F;

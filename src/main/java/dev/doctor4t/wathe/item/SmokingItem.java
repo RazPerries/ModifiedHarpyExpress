@@ -2,15 +2,16 @@ package dev.doctor4t.wathe.item;
 
 import dev.doctor4t.wathe.Wathe;
 import dev.doctor4t.wathe.block.AshTrayBlock;
-import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
 import dev.doctor4t.wathe.game.GameConstants;
+import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheParticles;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
@@ -61,22 +62,24 @@ public class SmokingItem extends Item {
     @Override
     public ItemStack finishUsing(ItemStack stack, World world, LivingEntity user) {
         super.finishUsing(stack, world, user);
+        if (!world.isClient) {
             if (user instanceof PlayerEntity playerEntity) {
-            blowSmoke(playerEntity);
-            if (!playerEntity.isCreative()) {
-                playerEntity.getItemCooldownManager().set(this, GameConstants.ITEM_COOLDOWNS.getOrDefault(this, 0));
-                if (stack.isDamaged()) stack.decrement(1);
-                stack.damage(1, playerEntity, EquipmentSlot.MAINHAND);
+                if (GameFunctions.isPlayerAliveAndSurvival(playerEntity)) {
+                    playerEntity.getItemCooldownManager().set(this, GameConstants.ITEM_COOLDOWNS.getOrDefault(this, 0));
+                    if (stack.getDamage() >= stack.getMaxDamage()-1) stack.decrement(1);
+                    else stack.damage(1, playerEntity, EquipmentSlot.MAINHAND);
+                }
+                PlayerMoodComponent.KEY.get(playerEntity).smokeCount();
+
+                Vec3d userLook = playerEntity.getRotationVector();
+                Vec3d facePos = playerEntity.getEyePos();
+                facePos.add(userLook.x * 0.6, 0, userLook.z * 0.6);
+
+                if (world instanceof ServerWorld serverWorld) {
+                    serverWorld.spawnParticles(WatheParticles.SMOKING_SMOKE, facePos.x, facePos.y - 0.12, facePos.z, 0, userLook.x, userLook.y, userLook.z, 1);
+                }
             }
         }
         return stack;
-    }
-
-    public void blowSmoke(PlayerEntity playerEntity) {
-        PlayerMoodComponent.KEY.get(playerEntity).smokeCount();
-        Vec3d userLook = playerEntity.getRotationVector();
-        Vec3d eyePos = playerEntity.getEyePos();
-        if (Wathe.isExposedToWind(playerEntity) && GameWorldComponent.KEY.get(playerEntity.getWorld()).isRunning()) playerEntity.getWorld().addParticle(WatheParticles.SMOKING_SMOKE, eyePos.x, eyePos.y, eyePos.z, 4, userLook.y, userLook.z);
-        else playerEntity.getWorld().addParticle(WatheParticles.SMOKING_SMOKE, eyePos.x, eyePos.y, eyePos.z, userLook.x, userLook.y, userLook.z);
     }
 }
